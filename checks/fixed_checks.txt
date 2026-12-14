@@ -1,0 +1,5 @@
+q= 101, shortest non-hull pair > 1 by 1.5e-05, min path =  41 steps, max cost / flip = 0.023757
+q= 201, shortest non-hull pair > 1 by 9.55e-07, min path =  85 steps, max cost / flip = 0.007028
+q= 401, shortest non-hull pair > 1 by 6.03e-08, min path = 172 steps, max cost / flip = 0.001992
+q= 801, shortest non-hull pair > 1 by 3.79e-09, min path = 347 steps, max cost / flip = 0.000550
+q=1201, shortest non-hull pair > 1 by 7.49e-10, min path = 522 steps, max cost / flip = 0.000257

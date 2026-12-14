@@ -1,0 +1,2897 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,fancyhdr}
+\usepackage[svgnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{133858}
+\definecolor{accent}{HTML}{08756C}
+\definecolor{fire}{HTML}{A44522}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Unit triangles in planar sets of least diameter},
+ pdfsubject={Erdos Problem 99. Two partial results and their stress tests},
+ pdfauthor={Anonymous}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} E R D\H O S \ \ 9 9\quad\textbar\quad Discrete geometry}
+\fancyhead[R]{\small\color{ink} Research note}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\color{ink} Diameter minimizers and unit triangles}
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,topsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\B}{\mathbb B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\disk}{\overline{\mathbb D}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ve}{\mathbf e}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\signcut}[1]{s_{#1}}
+\newcommand{\point}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\fancypagestyle{opening}{%
+ \fancyhf{}%
+ \renewcommand{\headrulewidth}{0pt}%
+ \fancyfoot[L]{\small\color{ink}AI assistance from OpenAI Codex (GPT-6.3 Astra)}%
+ \fancyfoot[R]{\small\color{ink}Unreviewed draft\quad\textbar\quad\thepage}%
+}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\color{accent}\textbf{ERD\H OS PROBLEM 99}\quad\textbar\quad RESEARCH NOTE \hfill DECEMBER 2026}
+\par\vspace{6pt}
+\noindent{\LARGE\bfseries\color{ink} Unit triangles in planar sets of least diameter\par}
+\smallskip
+\noindent{\large Two partial results on Erd\H os Problem 99 and four stress tests\par}
+\noindent{\small\color{ink}\textbf{Anonymous}\hfill
+ \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\smallskip
+\begin{abstract}
+For a set of sizes of lower asymptotic density at least $0.01713658$,
+I argue that every diameter minimizer of unit-separated points contains
+a unit equilateral triangle. The second claim is structural. At any
+sufficiently large exceptional size one can choose an exceptional
+minimizer whose only unit distances form a convex polygon around
+strictly separated points. The proof analyzes the endpoints of strips
+of rhombi and replaces an outer layer. A separate construction adds
+points at a controlled cost in diameter. Whether the polygon itself can
+be optimal for arbitrarily large sizes remains open.
+This research draft has not had independent review.
+\end{abstract}
+\section{The problem and the reduction}\label{sec:intro}
+For $n\ge2$, write $D_n$ for the smallest diameter of $n$ points of $\R^2$ whose pairwise
+distances are at least one. A minimizer exists by compactness after one point
+is fixed. Its minimum separation is exactly one, by rescaling.
+Erd\H os~\cite{erdos} asked whether every minimizer contains a unit equilateral
+triangle for all sufficiently large $n$. Call a configuration \emph{triangle-free}
+when it contains no such triple. A size is \emph{bad} if at least one
+minimizer is triangle-free, and \emph{good} otherwise.
+
+\point{The two claims}
+Let $a=\sqrt3/2$. The full statements are Theorems~\ref{thm:one}
+and~\ref{thm:density}. The second uses the first.
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*,nosep]
+\item At every sufficiently large bad size, take a triangle-free
+minimizer with the fewest pairs at distance $1$ or $D_n$ in total.
+All such pairs lie on the vertex set of a convex unit-sided $q$-gon.
+The only unit pairs are the sides, every vertex belongs to a diameter,
+and all remaining sites are strictly inside. The polygon, with its
+diameters as bars, is infinitesimally rigid. In particular
+\[
+          q\le\pi D_n\le\sqrt{q^2+\pi^2}.
+\]
+\item Writing $\mathcal G$ for the good sizes, we have
+\[
+ \liminf_{N\to\infty}\frac{\#(\mathcal G\cap[2,N])}{N}
+       \ge 1-\sqrt{1-(1/\pi-1+a)^2}.
+\]
+\end{enumerate}
+The first claim concerns a choice of representative at a bad size.
+The universal quantifier in the second concerns every minimizer at a
+good size. No existence of a natural density is asserted.
+Section~\ref{sec:audit} gives an explicit audit of the two claims.
+
+\point{Choice of representative}
+
+Suppose there is an unbounded sequence of counterexamples. At each of its
+sizes choose the representative just described. Call the pairs at
+distance $1$ or $D_n$ \emph{active}. The choice is possible because
+their number takes only finitely many integer values. In a sufficiently
+small open neighborhood of these labelled positions all originally
+inactive pairs remain strict, so no new unit triangle can appear.
+In that neighborhood any packing feasible at the same diameter bound
+is a minimizer and must keep every active pair active. The argument
+also works if the number was minimized within an open neighborhood.
+The \emph{core} consists of
+the points incident with an active pair. Call the remaining points free.
+Their incident inequalities are all strict. On the core form the contact
+graph $G$ of the unit pairs, and put $F=\conv V(G)$. Complete $G$ by adding
+the missing sides of $F$ as straight edges. The bounded faces of this
+completed graph will be called cells. In the following statement containment
+of disks is understood after translation.
+\begin{theorem}[Reduction to a large convex cell]\label{thm:main}
+Let $R=D_n/2$. For the sequence just specified, there is one cell $P$ with
+\[
+ B(0,R-o(R))\ \subseteq\ P\ \subseteq\ F\ \subseteq\ B(0,R+o(R)).
+\]
+Here cells include their boundaries. The open cell contains $n-o(n)$ free
+points. Moreover, writing $q$ for the number of core hull vertices,
+\[
+ q=2\pi R+o(R),\qquad
+ \#\{\text{unit sides of } F\}=2\pi R+o(R),\qquad
+ \#\{\text{diametral pairs}\}=2\pi R+o(R).
+\]
+The cell has $2\pi R+o(R)$ unit sides and at most one further side.
+The weight of all other non-rhombic cells, in the sense of
+\eqref{eq:budget}, is $o(R)$.
+\end{theorem}
+
+This intermediate result leaves a layer of thickness $o(R)$. At this
+stage its population need not yet be bounded by $O(R)$.
+
+\point{Logical scope}
+The argument for Theorem~\ref{thm:main} uses the following finite reduction,
+proved in the appendix. It is related to the stress approach of Das~\cite{das}
+and the contact-core reductions of the collaborative Erd\H os 99
+project~\cite{project,rigidity}. We include a proof so that the note does not
+depend on accepting a long chain of working reports.
+\begin{proposition}[Finite reduction]\label{prop:finite}
+For $D_n$ sufficiently large, $G$ is connected, the $q$ extreme vertices of
+$F$ are exactly the endpoints of the $h$ diameter pairs, and every other
+core vertex is strictly inside the convex hull of its contact neighbors.
+The mixed framework of contacts and diameters on the core is
+infinitesimally rigid as a bar framework. With $v=|V(G)|$, $e=|E(G)|$,
+\begin{equation}\label{eq:rank}
+ e+h\ge 2v-2,\qquad h\le q.
+\end{equation}
+\end{proposition}
+
+Sections~\ref{sec:prep}--\ref{sec:linear} use the finite structure,
+triangle-freeness, separation, and the global comparison $an\ge\pi R^2$.
+Section~\ref{sec:layer} again uses exact global minimality. All free
+points count towards $n$ throughout the proof.
+
+\point{Outline}
+A face with $k$ unit sides spends $k-4$ units of a budget of at most $q$.
+Counting the sides in a semicircle of directions detects an imbalance no
+larger than this cost. Exact cancellation across shared edges converts this
+count into an identity on the boundary. Almost all boundary directions vary
+continuously with position on a circle, whereas long strips of rhombi have
+only countably many limiting directions in positive area. The boundary
+therefore uses up the whole budget. This leaves two possibilities, a large
+cell or a disk filled almost everywhere by rhombi. We rule out the second by
+determining what the ends of three families of strips would have to do.
+We then bound the number of exceptional faces in the remaining layer,
+describe its radial thickness, and prove that any layer separate from
+the large cell boundary could be replaced at smaller diameter.
+Finally, for each possible $q$ we use a new packing after the last bad
+size with that label to exhibit an interval of guaranteed good sizes.
+
+\point{Background facts}
+We include the packing estimate, rigidity reduction, strip arguments
+and both constructions. We use standard general results of linear
+algebra, analysis and topology, including separation of convex sets,
+the Jordan curve theorem, compactness for uniformly bounded
+equicontinuous functions, and the Radon--Nikodym and convergence
+theorems for finite measures. No research claim from the sources in the
+bibliography is required as a hypothesis.
+
+\section{Preparations}\label{sec:prep}
+We use the counterclockwise quarter-turn $J$, the unit vector
+$\ve(t)=(\cos t,\sin t)$, and the area $a=\sqrt3/2$ of a primitive
+triangular-lattice cell. Angles are in radians. We suppress sequence indices
+and pass to subsequences whenever needed.
+
+\subsection{Density and circularity}
+\point{Convex geometry used in the proof}
+Write $h_C(\theta)=\max_{x\in C}x\cdot\ve(\theta)$ for the support
+function of a convex body $C$. Its width in this direction is
+$h_C(\theta)+h_C(\theta+\pi)$. We will use
+\begin{equation}\label{eq:convex}
+ \per C=\int_0^{2\pi} h_C(\theta)\,\dd\theta\le\pi\diam C,\qquad
+ \area C\le\frac{(\per C)^2}{4\pi}.
+\end{equation}
+For a polygon, a projection of a circuit of its boundary has total
+variation twice the width. Integrating from $0$ to $\pi$, each side
+contributes twice its length. This proves the equality, and the diameter
+bounds every width. The formula extends to convex bodies by inscribed
+polygonal approximation, since perimeter is the supremum of these
+polygonal lengths and the support functions converge uniformly.
+For the area bound take an arclength parametrization $X(s)$ of positive
+orientation and period $l=\per C$, translated to have mean zero.
+For each coordinate the elementary periodic mean-zero inequality gives
+$\int |X|^2\le (l/2\pi)^2\int |X'|^2$ after summing coordinates.
+This follows by Parseval's identity, since each nonzero Fourier mode
+has frequency of magnitude at least $2\pi/l$. Green's formula and
+Cauchy--Schwarz give
+$2\area C=\int JX\cdot X'\le(l/2\pi)\int |X'|^2=l^2/(2\pi)$.
+Equality requires $X'$ to be a constant positive multiple of $JX$
+almost everywhere, giving a circle. Thus a body of diameter two has
+area at most $\pi$ with equality only for a unit disk.
+
+For clarity, a sequence of nonempty compact sets in a common compact
+ball has a Hausdorff convergent subsequence. Extract uniformly converging
+distance functions by equicontinuity and take the zero set of the limit.
+Compactness then gives both inclusions up to vanishing neighborhoods.
+For convex sets the limit is convex, support functions converge uniformly
+and so do perimeters by \eqref{eq:convex}, counting a segment twice.
+Areas converge too. A point strictly inside a full-dimensional limit
+obeys all support inequalities with a uniform margin, hence is eventually
+inside, and a point strictly outside is eventually outside.
+Convex boundaries have area zero. This also proves convergence of
+boundaries when the limit has interior, by approaching each limiting
+boundary point from both sides.
+
+\point{A truncated Voronoi estimate}
+For a convex polygon $K$ and a unit-separated set $X\subseteq K$,
+\begin{equation}\label{eq:packing}
+ a|X|\le \area K+\per(K)/\sqrt3+\pi/3.
+\end{equation}
+Indeed, intersect each Voronoi cell with the disk of radius $r=1/\sqrt3$
+about its site. The open pieces cut from that disk by competing sites are
+disjoint. An overlap would give three points of mutual distances at least
+one in an open disk of radius $r$, which is impossible by taking two rays
+at angle at most $2\pi/3$ from its center. Each removed circular cap has
+half-angle $\alpha\le\pi/6$ and area
+$r^2(\alpha-\sin\alpha\cos\alpha)$. This function is convex in the stated
+interval and vanishes at zero. The sum of the half-angles is at most $\pi$,
+so the removed area is at most six maximal cap areas. The remainder has
+area at least
+$\pi r^2-6r^2(\pi/6-\sqrt3/4)=a$. The remainders have disjoint
+interiors and lie within distance $r$ of $K$. The region of this
+distance around $K$ consists of $K$, side rectangles of total area
+$r\per K$, and corner sectors of total area $\pi r^2$. This proves
+\eqref{eq:packing}, also valid by a limit for degenerate polygons.
+
+\point{A comparison packing}
+The lattice generated by $(1,0),(1/2,a)$ has minimum separation one
+and fundamental area $a$. In a disk of area $an$ the average number of
+sites of a translate is $n$. Indeed integrating over a fundamental
+parallelogram and summing the lattice translates integrates the disk
+indicator over the plane. Choose a translate with at least $n$ sites
+and keep $n$ of them. Minimality of the unrestricted diameter gives
+\begin{equation}\label{eq:lattice}
+ D_n\le 2\sqrt{an/\pi},\qquad \pi R^2\le an.
+\end{equation}
+This is the only lattice comparison used.
+For the full convex hull $K$, Cauchy's perimeter formula and the
+isodiametric inequality give $\per(K)\le 2\pi R$ and $\area K\le\pi R^2$.
+It follows that $an=\pi R^2+O(R)$ and $\area K=\pi R^2+O(R)$.
+After scaling by $1/R$ and centering suitably,
+\begin{equation}\label{eq:disk}
+ K/R\longrightarrow\disk
+\end{equation}
+in Hausdorff distance, where $\disk$ is the closed unit disk. This follows
+by compactness and the equality case in \eqref{eq:convex}, for instance
+centering at the centroid of $K$. Indeed all subsequential limits have
+diameter two and area $\pi$, and the centroid also converges by area
+convergence. In particular $R\to\infty$ as $n\to\infty$ by
+\eqref{eq:packing}. Every diameter endpoint lies within $o(R)$
+of the circle of radius $R$, with its partner within $o(R)$ of its antipode.
+
+\point{Uniform estimates for round convex polygons}
+If $C/R\to\disk$ for convex polygons $C$ centered as above, the support
+inequalities put $C$ between concentric disks of radii $R\pm o(R)$.
+At a point $x$ with unit supporting normal $u$ one has
+$u\cdot x=R+o(R)$, so $u=x/|x|+o(1)$ uniformly, even at corners.
+The oriented tangent to a side is $Ju$. Arclength $s$ and polar angle
+$\theta$ obey, on each side,
+\begin{equation}\label{eq:polar}
+       \frac{\dd\theta}{\dd s}
+         =\frac{\det(x,Ju)}{|x|^2}
+         =\frac{1+o(1)}{R},\qquad
+       \left|\frac{\dd |x|}{\dd s}\right|=o(1).
+\end{equation}
+These estimates integrate across corners. In particular on every
+arc of bounded length the boundary differs uniformly from the straight
+tangent parametrized by arclength by $o(1)$. All uses of this last
+assertion keep the chosen length bound fixed as $R$ grows.
+
+\subsection{Counting cells}
+In this section $v,e,q,h$ are as in Proposition~\ref{prop:finite}.
+Unit edges do not cross. At a proper crossing, two endpoints from different
+edges are each at distance at most $1/2$ from the crossing, making them
+strictly less than one apart. Collinear overlap is excluded by separation.
+Consecutive contact rays at a vertex enclose an angle strictly greater than
+$\pi/3$ by triangle-freeness. By Proposition~\ref{prop:finite}, all sectors
+at an interior vertex are strictly smaller than $\pi$. The added hull sides
+give the same upper bound for the internal sectors at hull vertices.
+No other core vertex can lie on an open hull side by strict averaging,
+so the completion is a plane graph. We check explicitly that it has no
+cut vertex. After deleting a vertex $x$ all surviving hull vertices
+remain connected by the hull cycle with at most one vertex deleted.
+A different component would consist entirely of interior vertices
+with all their neighbors in the component or at $x$. Choose a projection
+with some vertex of the component projecting strictly higher than $x$.
+At a maximum in the component, strict interiority in the neighbor hull
+requires a still higher neighbor, impossible. Thus there is no cut vertex.
+In particular there is no bridge. A plane graph on at least three
+vertices with this property has simple face circuits. Indeed, if a face
+visited a vertex twice, an arc inside that face joining the two local
+sectors and returning to the vertex through them would separate two
+nonempty groups of incident edges after deleting the vertex.
+Each bounded circuit has every internal sector below $\pi$, hence is
+a convex polygon. This argument makes no assumption about simplicity
+or convexity of the original outside walk of $G$.
+
+Let $t$ be the number of added hull sides. Each lies on exactly one cell
+and no two are on the same cell. Indeed a simple path in $G$ between its
+endpoints closes with the added side to a simple polygon containing the
+adjacent open cell. The polygon is contained in $F$. No other open
+hull side can be inside this polygon or on its boundary unless it is on
+the path, and that path uses only original contacts. Call a cell with an
+added side a \emph{pocket}. Its other sides form a chain of unit contacts.
+Let $k_P$ be the number of sides of a cell $P$. Give it weight
+\begin{equation}\label{eq:budget}
+ w(P)=\begin{cases}
+ k_P-2&\text{for a pocket},\\
+ k_P-4&\text{otherwise}.
+ \end{cases}
+ \qquad
+ W=\sum_P w(P)=4v-2e-q-4\le 2h-q\le q.
+\end{equation}
+For the equality use Euler's formula with $e+t$ edges, $e+t-v+1$ cells
+and total cell degree $2(e+t)-q$. There are exactly $t$ pockets, so
+$W=2(e+t)-q-4(e+t-v+1)+2t$. A pocket has at least three sides.
+A cell with no added side has at least four, by triangle-freeness.
+Thus all weights are nonnegative.
+The weight-zero cells are precisely unit rhombi. Their angles belong to
+$(\pi/3,2\pi/3)$, so their areas exceed $a$. Write $\mathcal R$ for these
+rhombi and $\mathcal E$ for the other cells. We have
+\begin{equation}\label{eq:bounds}
+ \sum_{P\in\mathcal E} k_P\le 5W,\qquad
+ 2R\le q\le 2\pi R.
+\end{equation}
+In fact the contact walk around the outside of $G$ has length $b$ at least
+$\per F\ge4R$, by projecting the walk on all lines, and
+$b=q+\sum_{\rm pockets}(k_P-2)\le 2q$. Equivalently, replacing each missing
+side of $F$ by the remaining unit sides of its pocket gives this closed walk.
+Its length counts multiplicities, so a contact used on both sides,
+including a bridge of $G$, is counted twice. Projection variation is at
+least twice every width because the walk visits all extreme vertices.
+Also $q\le\per F\le2\pi R$.
+
+The total excess area of the rhombi satisfies
+\begin{equation}\label{eq:area}
+ \sum_{P\in\mathcal R}(\area P-a)=O(R).
+\end{equation}
+Indeed, on adding the diagonals of a unit rhombus, every point in it is
+at distance less than one from some corner. More directly, the four
+triangles cut out by its center each have diameter at most one, with only
+the two endpoints of the base a unit apart. There is no extra site in a
+rhombus. Subdivide $K$ along the sides of $F$ to obtain, in addition to $F$,
+the convex caps cut off by its sides. Their total perimeter is $O(R)$ and
+there are $O(R)$ of them. The total perimeter of $\mathcal E$ is $O(R)$ by
+\eqref{eq:bounds} and $\per F\le 2\pi R$. There are $v=|\mathcal R|+O(R)$
+core vertices by Euler and \eqref{eq:budget}, since $e=2v+O(R)$,
+$t=O(R)$ and $|\mathcal E|=O(R)$. Apply \eqref{eq:packing} to
+the free points in the caps and exceptional cells, assigning boundary points
+once. Adding the areas gives
+$\area K\ge an+\sum_{Q\in\mathcal R}(\area Q-a)-O(R)$.
+Together with $\area K\le\pi R^2\le an$ this gives \eqref{eq:area}.
+
+\section{Two elementary facts about directions}\label{sec:directions}
+\begin{lemma}[A semicircle count]\label{lem:semi}
+Orient each cell boundary counterclockwise. Write $u$ for a directed unit
+edge vector, normalizing the added side of a pocket to length one as well.
+For a direction $\xi$ not parallel to any side put
+$s_\xi(u)=\sgn\det(\xi,u)$. Then
+\[
+ \left|\sum_{u\text{ on }P}s_\xi(u)\right|\le w(P).
+\]
+\end{lemma}
+\begin{proof}
+In a pocket at least one side points to each open half-plane by closure
+with the actual lengths. For a cell with unit sides we show that at least
+two point to each. Otherwise $m=k_P-1\ge3$ consecutive unit vectors lie
+in an open semicircle and have sum of length one. Order them by angle there.
+Pair the two extremes, then the next two extremes, and continue inwards.
+The vectors formed by the pair sums, and the middle vector if present,
+have strictly positive mutual dot products. In fact the midpoints of any
+two nested angular intervals of length below $\pi$ differ by less than
+$\pi/2$. For odd $m$ the middle vector already has length one. For even
+$m$ the innermost pair has sum of length greater than one, since its two
+edges are consecutive and the corresponding interior angle exceeds $\pi/3$.
+Both cases contradict closure.
+\end{proof}
+
+\subsection{Strips}
+Join the midpoints of opposite edges of every rhombus, doing so for both
+pairs. Continue through every adjoining rhombus along the corresponding
+opposite pair. Call a maximal such curve a \emph{strip}. An orientation
+of its first crossed edge by $u$ determines the direction of travel, chosen
+so that $u$ is counterclockwise on the first rhombus. Every crossed edge
+is parallel to $u$. Every step is a unit vector within angle strictly less
+than $\pi/6$ of $Ju$. In particular the strip never closes, is simple,
+and its length is at most $4R/\sqrt3$. It can terminate only at a hull
+side or an exceptional cell. By \eqref{eq:bounds} there are $O(R)$ strips.
+
+\begin{lemma}[Crossings]\label{lem:cross}
+Two strips meet at most once. A meeting is a transverse crossing at the
+center of a rhombus, and three strips cannot cross pairwise.
+\end{lemma}
+\begin{proof}
+If a pair meets, its two unoriented directions have angular distance
+strictly greater than $\pi/3$ modulo $\pi$. Orient the two travel axes to
+make their angle $\gamma$ belong to $(\pi/3,\pi/2]$. Both curves are graphs
+along the bisector of these axes. The slopes of one are everywhere strictly
+larger than the slopes of the other, by the $\pi/6$ bound. This gives the
+first assertion. Three points on a direction circle of circumference $\pi$
+cannot have all three mutual distances greater than $\pi/3$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.88,line cap=round,line join=round]
+\begin{scope}[shift={(-.2,0)}]
+\foreach \i in {0,...,4}{
+ \coordinate (p\i) at ({13+72*\i}:1.28);
+}
+\fill[ink!4] (p0)--(p1)--(p2)--(p3)--(p4)--cycle;
+\foreach \i/\j/\col in {0/1/accent,1/2/fire,2/3/fire,3/4/fire,4/0/accent}{
+ \draw[\col,very thick] (p\i)--(p\j);
+ \draw[\col,very thick,-{Stealth[length=2.5mm]}] (p\i)--($(p\i)!.61!(p\j)$);
+}
+\draw[ink,dashed,-{Stealth}] (-1.68,0)--(1.68,0) node[right]{$\xi$};
+\node[ink,align=center] at (0,-1.77){$|2-3|=1=5-4$};
+\end{scope}
+\begin{scope}[shift={(5.0,-1.06)},x={(1.15cm,0cm)},y={(.32cm,1.105cm)}]
+\foreach \i in {0,...,3} \foreach \j in {0,1}{
+ \draw[ink!65,fill=ink!3] (\i,\j)--++(1,0)--++(0,1)--++(-1,0)--cycle;}
+\draw[accent,very thick,-{Stealth}] (0,1.5)--(4,1.5);
+\draw[fire,very thick,-{Stealth}] (1.5,0)--(1.5,2);
+\draw[fire,very thick,-{Stealth}] (1,0)--(2,0) node[below,pos=.5]{$u$};
+\fill[ink] (1.5,1.5) circle(1.55pt);
+\node[ink] at (2,-.63){Two intersecting strips};
+\end{scope}
+\end{tikzpicture}
+\caption{The signed count of a face and the midpoint paths used to record the
+contributions of all rhombi.}
+\end{figure}
+
+\section{Where the exceptional cells can be}\label{sec:boundary}
+We use finite measures to keep track of edges that are visible on the scale
+$R$. Positions in these measures are divided by $R$ and directions are unit
+vectors. All the measures below have uniformly bounded mass or total
+variation and are supported on a fixed compact set. Take a common weakly
+convergent subsequence. A subscript $R$ denotes a finite-stage measure,
+and its absence denotes the limit.
+
+\point{Conventions for limits}
+Weak convergence here means convergence of integrals against continuous
+functions. For positive measures with bounded masses on a compact
+metric space one obtains a subsequence by a diagonal choice on a
+countable dense set of continuous functions, extension by uniform
+approximation, and the representation of a positive functional by a
+measure. A closed set has limit mass at least the upper limit of its
+finite masses, by approximating its indicator from above with continuous
+functions of distance. The reverse bound holds for open sets. We use
+also the corresponding convergence for a bounded function continuous
+off a limit-null closed set, by discarding small neighborhoods of the
+set. Signed measures below are differences of specified positive
+measures. The support of a positive measure consists of the points
+whose every open neighborhood has positive mass.
+
+\point{Measures on directed edges}
+For each hull side, place mass $1/R$ at its midpoint and counterclockwise
+direction. Denote the measure by $B_R$. Similarly let $E_R$ use all the
+sides of all cells in $\mathcal E$, oriented separately around each cell.
+Define a measure $\nu_R$ on position alone by distributing $w(P)/R$ equally
+among the side midpoints of $P\in\mathcal E$. In particular
+\begin{equation}\label{eq:costtotal}
+ \|\nu_R\|=W/R\le q/R=\|B_R\|,\qquad
+ (\operatorname{proj}_x)_* E_R\le5\nu_R .
+\end{equation}
+The notation $\|\cdot\|$ for a positive measure denotes its total mass.
+
+Include both orientations of each strip, each with mass $1/(2R)$, in a
+measure $\lambda_R$ on triples $(z,z',u)$, giving the initial midpoint,
+final midpoint and crossed-edge direction. Reversing orientation changes
+the triple to $(z',z,-u)$. Put
+\[
+ M_R=\int(\delta_{(z,u)}-\delta_{(z',u)})\,
+             \dd\lambda_R(z,z',u).
+\]
+If $A$ takes the odd part in the direction variable, so that
+$A\delta_{(x,u)}=(\delta_{(x,u)}-\delta_{(x,-u)})/2$, then
+\begin{equation}\label{eq:meet}
+ M_R=A(B_R-E_R),\qquad M=A(B-E).
+\end{equation}
+Indeed internal sides cancel, and the two ends of one strip contribute
+oppositely oriented sides. This identity does not involve any
+approximation of a long side by unit sides. In fact the boundary sum
+of all the cells, after taking the odd part, is $A B_R$. In the rhombus
+sum, opposite edges of one rhombus belong to the same strip. Consecutive
+steps cancel their common edge, leaving just the start and the end with
+opposite signs. The factor $1/2$ in each orientation is exactly the
+factor in $A$.
+
+\begin{lemma}[Only countably many directions survive]\label{lem:atomic}
+The limiting measure $\lambda$ restricted to $z\ne z'$ is supported in the
+direction variable on a countable set. So is $M$.
+\end{lemma}
+\begin{proof}
+Let $\mu_R$ be the marginal of $\lambda_R$ on unoriented directions modulo
+$\pi$, with limit $\mu$. At a crossing the angle between the directions
+is strictly greater than $\pi/3$ modulo $\pi$. For each fixed $\eta>0$,
+only $O_\eta(R)$ crossings have angular distance at least $\pi/3+\eta$,
+by \eqref{eq:area}. Discard the $O_{\eta,c}(1)$ strips with at least $cR/2$
+such crossings. Every remaining strip of end-to-end distance at least $cR$
+in the original scale crosses at least $cR/2$ distinct strips with directions
+within $\eta$ of one of the two directions $u\pm\pi/3$ modulo $\pi$.
+Here we use Lemma~\ref{lem:cross}.
+
+For any support point of $\lambda$ with $|z-z'|>c$, one can approximate it by
+such remaining strips, since the discarded mass tends to zero. Hence $\mu$
+assigns mass at least $c/2$ to the union of the two closed $2\eta$-neighborhoods
+in the previous sentence, by weak convergence. Let $\eta$ decrease to zero.
+At least one of the two directions is an atom. There are only countably many
+atoms, and $c>0$ may range over a sequence tending to zero. The diagonal
+$z=z'$ contributes nothing to $M$.
+\end{proof}
+
+\begin{lemma}[Location and saturation]\label{lem:sat}
+There is a nonatomic measure $\beta$ on $\T$ such that
+\begin{align}
+ B(\dd x,\dd u)&=\beta(\dd x)\delta_{Jx}(\dd u),&
+ \nu&=\beta,& 2\le\|\beta\|&\le 2\pi .\label{eq:sat}
+\end{align}
+For the signed measure $M$ the two following statements hold.
+\begin{enumerate}[label=(\roman*),nosep]
+\item The position marginal of $|M|$ is absolutely continuous with
+respect to $\beta$.
+\item For almost every $x$ with respect to $\beta$, the conditional signed
+measure $M_x$ defined by $M(\dd x,\dd u)=\beta(\dd x)M_x(\dd u)$ satisfies
+\begin{equation}\label{eq:signzero}
+ \int s_{Jx}(u)\,\dd M_x(u)=0 .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Consider the cyclically ordered vertices of $F$. Each lies on the boundary
+of $K$ and is within $o(R)$ of the circle of radius $R$ by
+\eqref{eq:disk}. Their counting measures divided by $R$ have nonatomic
+limits. For example, disks of radius $\eta R$ meet only $O(\eta R+1)$
+such vertices, since the part of the convex boundary in the disk has
+length at most $2\pi\eta R$ and the vertices are unit-separated.
+One may also bound their number by the perimeter of the convex hull
+of the vertices in that disk.
+
+All but $o(R)$ hull sides follow arcs of $\partial K$ of length $o(R)$
+between their endpoints. Indeed discard arcs longer than $\sqrt R$.
+Every supporting normal of $K$ at these endpoints is within $o(1)$ of
+the corresponding radial direction by \eqref{eq:disk}. The chord is
+therefore asymptotically tangent with counterclockwise orientation. More
+explicitly, the arc lies in a small radial sector, all its oriented side
+directions are uniformly close to the same tangent, and its chord is their
+positive combination. This proves the assertion about $B$.
+
+For almost every fixed cut direction $\xi$, projection to the position
+coordinate gives the signed-measure bound
+\begin{equation}\label{eq:cut}
+ \left|\int s_\xi(u)\,E(\dd x,\dd u)\right|\le\nu(\dd x).
+\end{equation}
+To prove it, test against a continuous function $\psi(x)$.
+For $k_P\le L$ all sides have their scaled midpoints within $O(L/R)$,
+including the closing side of a pocket. Lemma~\ref{lem:semi} applies
+with a common value of $\psi$ on this cell, up to an error controlled by
+its modulus of continuity. For $k_P>L>4$, bound each side separately
+by its unsigned contribution, at a cost factor at most $L/(L-4)$
+relative to the definition of $\nu_R$. Pass to the limit, and then let
+$L$ tend to infinity. Exclude cuts parallel to any finite-stage edge
+or to an atom of the angular marginal of $E$. This excludes only
+countably many cuts.
+
+Here is the pointwise use of the bound. Take $\rho=\beta+\nu$ on
+positions, extending $\beta$ by zero off the circle. Write
+$b=\dd\beta/\dd\rho$ and $w=\dd\nu/\dd\rho$. By \eqref{eq:costtotal}
+and \eqref{eq:meet}, the position marginal of $|M|$ is at most
+$\beta+5\nu$. By Lemma~\ref{lem:atomic} its directions are concentrated
+on a countable set $U$. For each $u\in U$ take the density $m_u(x)$
+of $M(\dd x,\{u\})$ with respect to $\rho$. We may therefore write
+\[
+ M(\dd x,\dd u)=\rho(\dd x)\widetilde M_x(\dd u),\quad
+ \widetilde M_x=\sum_{u\in U}m_u(x)\delta_u,\quad
+ \sum_{u\in U}|m_u(x)|\le b(x)+5w(x)
+\]
+almost everywhere. This countable formula suffices for the conditional
+measures in the proof. For a countable dense set of allowed cuts,
+\eqref{eq:cut} and the oddness of $s_\xi$ give simultaneously
+\[
+ \left|b(x)s_\xi(Jx)-\int s_\xi(u)\,\dd\widetilde M_x(u)\right|
+       \le w(x)
+\]
+for $\rho$-almost every $x$ with $b(x)>0$. For $\beta$-almost every
+$x$, $\widetilde M_x$ has no mass on the two directions $\pm Jx$,
+because $\beta$ is nonatomic and $U$ is countable.
+Now approach $Jx$ by cuts from either side in the dense set.
+Dominated convergence in the absolutely summable series gives
+\[
+ \left|b(x)-m(x)\right|\le w(x),\qquad
+ \left|-b(x)-m(x)\right|\le w(x),\qquad
+ m(x)=\int s_{Jx}(u)\,\dd\widetilde M_x(u).
+\]
+Thus $w\ge b+|m|$ wherever $b>0$, up to a null set. On $b=0$ one
+already has $w\ge b$. The total mass
+bound in \eqref{eq:costtotal} forces $w=b$ everywhere almost surely and
+$m=0$ on this support. Rescaling the conditional measures yields both
+claims.
+\end{proof}
+
+\begin{lemma}[The only two geometric possibilities]\label{lem:two}
+After scaling, $F/R\to\disk$. If any cell in $\mathcal E$ has degree
+of order $R$ along a subsequence, then along a further subsequence all
+conclusions of Theorem~\ref{thm:main} hold. Otherwise
+\begin{equation}\label{eq:full}
+ \max_{P\in\mathcal E} k_P=o(R),\qquad
+ \area\left(\disk\mathbin{\triangle}
+ \bigcup_{P\in\mathcal R}P/R\right)=o(1)
+\end{equation}
+with the maximum of the empty set read as zero. In this second case every
+compact subdisk of the open unit disk contains just $o(R)$ strip endpoints.
+\end{lemma}
+\begin{proof}
+Take a Hausdorff limit $\Gamma$ of the scaled core hull vertices.
+It is a closed antipodally symmetric subset of $\T$, supporting $\beta$.
+In particular it contains more than two points. If there were a missing
+open arc, take a component of $\T\setminus\Gamma$. Its length is less
+than $\pi$, and its antipodal arc is also missing.
+There are consecutive vertices approaching the two ends of that component,
+using the radial order on $\partial K$. Their chord has length of order $R$,
+so closes a pocket whose unit-edge chain has length of order $R$.
+Every limit point of this scaled chain is in $\supp\beta\subseteq\Gamma$.
+Indeed any small fixed ball there contains order $R$ side midpoints along
+the chain, by unit steps, contributing at least a fixed positive mass
+to $\nu_R$. By Lemma~\ref{lem:sat} this mass persists in slightly enlarged
+closed balls for $\beta$. A Hausdorff limit of the chain is connected
+and joins the two ends inside $\Gamma$, impossible since both complementary
+routes meet a missing arc. Thus $\Gamma=\T$ and $F/R\to\disk$.
+In particular all added sides have length $o(R)$.
+
+For a cell of degree at least $cR$, $c>0$, the same chain argument puts
+the limiting entire boundary on $\T$. Its scaled perimeter is bounded
+below by $c-o(1)$, so it cannot collapse to a point. A segment limit is
+impossible as well, since a segment of positive length cannot lie on
+the circle. By convexity and convergence of boundaries for convex bodies
+with interior, the limit must be $\disk$. Perimeter convergence now gives
+$k_P=2\pi R+o(R)$. By \eqref{eq:budget} this uses up the whole weight
+to leading order, gives $q,h=2\pi R+o(R)$, and leaves $o(R)$ other
+pockets. Points outside the open cell lie in an annulus of area $o(R^2)$,
+which still has area $o(R^2)$ after increasing its thickness by one on
+each side. Use disjoint disks of radius $1/2$ about these points.
+Every point in the open cell is free by construction.
+
+In the remaining case use
+$\sum_{P\in\mathcal E} k_P^2=o(R^2)$ and $\per P\le 2k_P$ to get
+\eqref{eq:full}. Interior strip endpoints lie on exceptional sides, and
+the last assertion follows directly from \eqref{eq:costtotal} and
+$\nu=\beta$.
+\end{proof}
+
+\section{Excluding a disk filled by rhombi}\label{sec:full}
+Assume \eqref{eq:full} for the rest of this section.
+The next steps use only the cone of angle $\pi/3$ enclosing a strip's
+travel directions, the strict crossing rule, and the signed counts.
+We supply the details since passing from local to global alignment is
+important here.
+
+\subsection{A common limiting orientation}
+Reduce unoriented edge angles modulo $\pi/3$ and call the result their
+phase. At each point of a scaled rhombus record its two unoriented
+edge directions. Use ordinary area measure, giving equal weight to both
+orders of the pair. Take a weak limit $\widehat\zeta$ and denote its
+marginal on position and the first direction by $\zeta$. Both have
+position marginal equal to area on $\disk$, by \eqref{eq:full}.
+If $\gamma\in[\pi/3,\pi/2]$ denotes the projective angular distance
+of a pair, $\sin\gamma-a$ is continuous and nonnegative on this range
+and has integral $O(1/R)$ in the finite model by \eqref{eq:area} and the
+area bound of one per unscaled rhombus. Thus at every support point of
+$\widehat\zeta$ the two directions have projective distance $\pi/3$.
+
+\begin{lemma}\label{lem:phase}
+There is one phase for $\zeta$-almost every edge direction.
+\end{lemma}
+\begin{proof}
+We first give a useful uniform crossing test. Fix $\eta>0$. Consider
+two strips whose travel axes, after choice of signs, are separated by
+$\gamma\in[\pi/3+\eta,\pi/2]$. Near any point of the open disk, two
+such strips passing sufficiently close to that point must cross if
+neither has an endpoint in a slightly larger fixed neighborhood.
+Indeed use the axes' bisector for the horizontal coordinate. The strips
+are graphs with slopes of opposite sign, absolute values at least
+$\tan(\eta/2)$ and at most $\tan(5\pi/12)$. If both pass within $\delta$
+of the center of a ball of radius $r$ and have no endpoints there, their
+horizontal domains include $[-c r,c r]$ for an absolute $c>0$ when
+$\delta$ is small compared with $r$. In fact each end is at least
+$r-\delta$ from the nearby point of the strip, so the horizontal
+distance to that end is at least $(r-\delta)\cos(5\pi/12)$.
+Their vertical separation at zero
+is at most $2\delta(1+\tan(5\pi/12))$. For $\delta/r$ sufficiently small
+in terms of $\eta$ the intermediate value theorem proves the test.
+
+At a common interior position $x$, two support points of $\zeta$ cannot
+have different phases. Otherwise select, for each of the two phases, a
+pair of directions at distance $\pi/3$ at $x$ in the support of
+$\widehat\zeta$. This is possible because projecting its compact support
+gives the support of $\zeta$. Among the two pairs there
+are directions, one from each, at angular distance strictly greater than
+$\pi/3$. To check this, the directions differing by a multiple of $\pi/3$
+form a triple modulo $\pi$. For two distinct phases, each direction of
+one triple has exactly one direction of the other at distance greater
+than $\pi/3$, and these correspondences form a bijection. Two subsets of
+size two must contain a corresponding pair.
+
+Use small disjoint angular neighborhoods with a uniform positive margin
+$\eta$ above $\pi/3$. In a sufficiently small ball around $x$ the two
+selected kinds of edge each occur in at least a fixed positive multiple
+of $R^2$ rhombi. Indeed their open neighborhoods have positive limiting
+mass and a single scaled rhombus has area at most $R^{-2}$. Each kind
+therefore occurs on at least a fixed positive multiple of $R$ distinct
+strips, by the strip length bound. The midpoint paths meet the
+neighborhood required by the crossing test, since every point of a
+scaled rhombus is within $2/R$ of its two steps and we can first use
+the ball of half the required radius. Discard strips with an endpoint
+in the larger ball of the test, losing only $o(R)$ strips by
+Lemma~\ref{lem:two}. The test gives at least a positive multiple of $R^2$ distinct crossings
+with margin $\eta$, contrary to \eqref{eq:area}.
+
+Thus the phase is single-valued at every interior position in the support.
+Its function of position is continuous there, by closedness of the support
+and compactness of the direction circle. The support projects onto the whole
+open disk. Write this function as $\phi(x)$.
+
+For a continuous function $f$ of phase and a smooth scalar test function
+$\psi$, the vector identity in the limit is
+\begin{equation}\label{eq:stokes}
+ \int \psi(x) f([u]) u\,\dd M(x,u)
+   =\int_{\disk} f(\phi(x))J\nabla\psi(x)\,\dd x ,
+\end{equation}
+where $[u]$ denotes phase. To see this, sum the four oriented edge terms
+over each rhombus before cancelling the internal sides. With $f=1$, the
+scaled midpoint sum is the boundary integral of $\psi$ times the unit
+tangent, up to $O_\psi(R^{-3})$ per rhombus by midpoint quadrature. This
+integral is exactly the area integral of $J\nabla\psi$ by Green's theorem.
+For general $f$ the two parallel, opposite sides already have identical
+$f$-values, and their paired contribution before multiplication by $f$
+is $O_\psi(R^{-2})$. Replacing either phase by the other in a rhombus
+therefore costs $O_\psi(R^{-2})$ times the oscillation of $f$ between
+its two phases. The sum of these errors is $o(1)$ by uniform continuity
+and \eqref{eq:area}. In detail, for a fixed phase tolerance the number
+of rhombi exceeding it is $O(R)$, each with bounded oscillation.
+The others cost at most a constant times the modulus of continuity at
+that tolerance, after summation. Let the tolerance go to zero. We can
+therefore use the mean of the two $f$-values on each rhombus, which
+gives the right side of \eqref{eq:stokes} by the definition of $\zeta$.
+
+For $\psi$ supported in the open disk the left side of \eqref{eq:stokes}
+is zero by Lemma~\ref{lem:sat}. Thus $f(\phi)$ has zero distributional
+gradient and is constant on the connected disk. For example convolution
+with smooth approximate identities on each smaller concentric disk
+has both ordinary derivatives zero there and converges locally uniformly
+to $f(\phi)$. Continuous functions
+separate phases, proving the lemma.
+\end{proof}
+
+\subsection{What the boundary prescribes for each direction}
+Rotate coordinates so that representatives for the three unoriented
+directions are $u_i=\ve(\omega_i)$ with $\omega_i=2\pi i/3$, $i=0,1,2$.
+Their sum is zero. All nonconstant limiting strips use these directions
+up to sign. Indeed a positive mass of strips of scaled length bounded
+below and angular distance bounded away from this triple would contribute
+a positive area of rhombi with such edges, contrary to
+Lemma~\ref{lem:phase}. In detail, each such strip uses order $R$ rhombi,
+each rhombus is used by only two strips, and each has area at least $a$.
+
+Parametrize the circle by $x(t)=-J\ve(t)$ so that $t$ is the tangent angle.
+Write $M$ uniquely as
+\[
+ M=\sum_{i=0}^2\eta_i(\dd t)
+           \frac{\delta_{u_i}-\delta_{-u_i}}2 .
+\]
+The finite signed measures $\eta_i$ have no atoms by
+Lemma~\ref{lem:sat}. That lemma and \eqref{eq:stokes} with $f=1$ give
+\begin{equation}\label{eq:system}
+ \sum_i u_i\,\eta_i=\ve(t)\,\dd t,\qquad
+ \sum_i\sgn\sin(\omega_i-t)\,\eta_i=0.
+\end{equation}
+For the first identity we used Green's theorem on the unit disk. On each
+open sector between the six directions the system is nonsingular. Indeed
+the only linear relation among the $u_i$ is their sum, and the three signs
+sum to $1$ or $-1$. Also
+$\sum_i u_i u_i^\tr=(3/2)\operatorname{Id}_{\R^2}$, so the first
+equation alone has the particular solution
+$(2/3)\cos(t-\omega_i)\,\dd t$. The remaining freedom is a common
+signed measure added to all three components. Solving the second
+equation fixes it. There is no residual singular measure at the six
+angles, since the $\eta_i$ are atomless. Thus $\eta_i=F_i(t)\,\dd t$
+with the following solution almost everywhere,
+\begin{equation}\label{eq:density}
+ F_i(t)=\tfrac23\cos(t-\omega_i)+c(t),\qquad
+ c(t)=-\frac{\sum_j \sgn\sin(\omega_j-t)\,\tfrac23\cos(t-\omega_j)}
+                 {\sum_j\sgn\sin(\omega_j-t)} .
+\end{equation}
+Only one property of this formula will be needed.
+\begin{lemma}\label{lem:primitive}
+The function $F_i(\omega_i+s)$ is even in $s$, changes sign under
+$s\mapsto s+\pi$ and is strictly positive almost everywhere on
+$(-\pi/2,\pi/2)$. Its primitive based at $\omega_i$ has the form
+\[
+    \int_{\omega_i}^{t} F_i(\tau)\,\dd\tau
+      =G(\sin(t-\omega_i))=G(x(t)\cdot u_i)
+\]
+for a strictly increasing function $G$ on $[-1,1]$.
+\end{lemma}
+\begin{proof}
+By symmetry take $i=0$. Evenness and the sign change follow from
+\eqref{eq:density}. On $(0,\pi/3)$ the signs are $-,+,-$, so that
+$F_0(t)=(2/\sqrt3)\sin t$. On $(\pi/3,\pi/2)$ they are $-,+,+$,
+so that $F_0(t)=2\cos t$. These are positive. Since
+$F_0(\pi-t)=-F_0(t)$, the primitive based at zero is unchanged by
+$t\mapsto\pi-t$ and is periodic. On $[-\pi/2,\pi/2]$ the primitive
+and $\sin t$ are both strictly increasing, giving the claimed
+factorization everywhere. Explicitly $G$ is odd, with
+\[
+ G(y)=
+ \begin{cases}
+  2(1-\sqrt{1-y^2})/\sqrt3 & 0\le y\le a,\\
+  2y-2/\sqrt3 & a\le y\le1 .
+ \end{cases}
+\]
+Finally $x(t)=-J\ve(t)$ gives $x(t)\cdot u_i=\sin(t-\omega_i)$.
+\end{proof}
+
+\subsection{Passing noncrossing to the limit}\label{sec:paths}
+An alternative proof using only arcs cut from the finite configurations
+is given in Appendix~\ref{sec:finiteslice}. Either proof suffices.
+We detail a technical point. A strip ending a small distance from the unit
+circle might run close to that circle elsewhere. Treating the whole limiting
+curve as a single proper arc without addressing such contacts could give
+an invalid crossing argument.
+
+Keep the entire scaled strip in $\lambda_R$, parametrized with constant
+speed on $[0,1]$, and take a further weak limit on this compact family
+of uniformly Lipschitz paths with directions. We still denote the limit
+by $\lambda$. Compactness follows from the length bound and equicontinuity. Projection
+to the endpoints and direction recovers the previous measure, since
+endpoint evaluation is continuous. For each path
+$\gamma$ with direction $u$ and limiting speed parameter $L$ we have
+\[
+ (\gamma(s')-\gamma(s))\cdot Ju\ge
+       \tfrac{\sqrt3}2 L(s'-s),\qquad
+ |\gamma(s')-\gamma(s)|\le L(s'-s)\quad(s<s').
+\]
+One can retain $L$ in the compact space as well. Every nonconstant path
+is simple, and almost surely has both endpoints on $\T$ by
+Lemma~\ref{lem:two}. Here and below statements about almost all paths use
+the limiting measure. Constant paths may be dropped.
+
+There is a universal $C$ such that for every Borel region $U$,
+\begin{equation}\label{eq:occupation}
+ \int L\int_0^1 {\bf 1}_U(\gamma(s))\,\dd s\,\dd\lambda
+       \le C\,\area(U\cap\disk).
+\end{equation}
+Indeed in the finite model each scaled rhombus contains two steps of
+length $1/R$, weighted $1/R$ each after combining orientations, and has
+area at least $a/R^2$. For a nonnegative continuous function, replace the
+value along each step by the average on its rhombus with an error bounded
+by its modulus of continuity at $2/R$. Pass to the weak limit and then
+use domination of measures. One can take $C=2/a$. In particular almost every nonconstant path
+spends zero parameter time on $\T$.
+
+Split each such path into closures of the connected components of its
+part in the open disk, retaining multiplicity. These are simple arcs
+with endpoints on $\T$ and interiors in the open disk. The resulting
+arc measure is finite. Indeed, for a component of parameter length
+$\ell$, the portion at distance at most $\delta$ from $\T$ contributes
+at least $\min(\delta,L\ell)$ to the left side of
+\eqref{eq:occupation} before integration over paths. Divide by $\delta$,
+sum and let $\delta\downarrow0$, using the area bound $O(\delta)$
+and monotone convergence. In particular almost every path has finitely
+many such components. They account for all of it except their junctions,
+since the boundary-time set is closed and has measure zero. Splitting
+therefore preserves the start-minus-end measure by telescoping.
+The construction is measurable, for example by enumerating the components
+by the first rational in each one from a fixed enumeration.
+The same estimate with a disk of radius $\delta$ around a fixed point
+shows that neither endpoint measure of the arcs has an atom there,
+since the right side is now $O(\delta^2)$.
+
+For each $i$ take the arcs with oriented direction $u_i$ and double
+their measure, to include the opposite orientation after reversal.
+Call the result $\Lambda_i$. The measure of their starts minus that
+of their ends is exactly $\eta_i$. This follows from \eqref{eq:meet}
+and the invariance of $\lambda$ under simultaneous path reversal and
+direction negation. In detail the coefficient of $\delta_{u_i}$ in $M$
+is the start measure minus the end measure of the $u_i$ paths before
+doubling, and this coefficient is $\eta_i/2$. Splitting a path changes
+neither its direction nor this difference.
+
+\begin{lemma}[Endpoint pairing]\label{lem:pairing}
+Outside a null set, an arc of $\Lambda_i$ has endpoints at angles
+$t_1,t_2$ satisfying
+\begin{equation}\label{eq:pair}
+ \int_{t_1}^{t_2}F_i(t)\,\dd t=0 .
+\end{equation}
+In particular the endpoints are reflections of each other across
+the line through the origin parallel to $u_i$.
+\end{lemma}
+\begin{proof}
+Use only paths in the support of the limiting path measure, a full-measure
+condition. Any fixed finite list of such paths can be approximated
+simultaneously by actual strips along the converging sequence. Indeed
+each prescribed open neighborhood has positive measure at every
+sufficiently large finite stage, and for finitely many neighborhoods
+one can take the largest of the thresholds. Distinct oriented paths can
+be given disjoint neighborhoods. We use approximations to subarcs by
+restricting these finite paths to the specified parameter intervals.
+No continuity of the operation of cutting curves at the circle is used.
+
+Two arcs of the same family cannot have four distinct alternating
+endpoints. If they did, every sufficiently close pair of approximating
+subarcs would intersect. To justify the latter assertion, choose disjoint
+small balls about the four endpoints, each disjoint from the other
+limiting arc. The approximating arcs lie in disks of radius $1+o(1)$.
+Choose a concentric disk of radius $1+\epsilon$ containing the
+approximants strictly, with $\epsilon$ small enough that the four
+limiting endpoints projected radially onto that circle are still in
+their respective balls. Join the four approximating ends to these
+projections by segments inside the balls. The added segments cannot
+meet the other arc or each other. If necessary erase loops on each
+extended polygonal path. A simple arc between two points of a circle,
+otherwise inside, separates the two complementary boundary intervals
+by the Jordan curve theorem. The alternating order forces an intersection
+of the original approximating subarcs. Actual strips with sufficiently
+close directions cannot cross, by Lemma~\ref{lem:cross}. If the two
+subarcs belong to one limiting path, its simplicity and the disjoint
+interiors of the parameter intervals give the same restriction, by
+applying the argument on that path.
+
+Fix an arc with endpoints as in the statement. Almost every other arc
+has either both endpoints in the open boundary interval from $t_1$ to
+$t_2$, or neither there. Endpoints at $t_1,t_2$ have zero measure.
+Thus the net start-minus-end measure on that interval vanishes.
+By Lemma~\ref{lem:primitive} the endpoints have the same projection
+on $u_i$. They are distinct points of the unit circle, since a
+nonconstant strip is simple. Hence one is the reflection of the other,
+or equivalently $t_2\equiv 2\omega_i+\pi-t_1\pmod{2\pi}$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+For each $i$ there are arcs starting arbitrarily close to the point at
+angle $\omega_i$, by the strictly positive net density on either side.
+We may choose the arcs from the full-measure set in
+Lemma~\ref{lem:pairing}. A start at angle $\omega_i+s$ then has its
+other end at $\omega_i+\pi-s$ modulo $2\pi$. In particular as
+$s\to0$ the ends tend to the prescribed antipodal pair.
+
+Choose one such arc for each $i$ with endpoints sufficiently close to
+the three prescribed antipodal pairs that the pairs alternate two by
+two. Approximate all three by finite strips, as in
+Lemma~\ref{lem:pairing}. The same separation argument forces all three
+pairs to cross, contrary to Lemma~\ref{lem:cross}. This rules out
+\eqref{eq:full}. Lemma~\ref{lem:two} proves the result on every subsequence,
+so the conclusions hold along the original sequence.
+\end{proof}
+
+\section{A linear bound for the core}\label{sec:linear}
+The conclusion $v=o(n)$ can be sharpened. We keep the large cell $P$
+and write $p=k_P$.
+\begin{theorem}\label{thm:linear}
+Along every sequence as in Theorem~\ref{thm:main},
+\[
+ v=O(R),\qquad
+ L:=\sum_{Q\in\mathcal E\setminus\{P\}} w(Q)=O(1),\qquad
+ q-p=O(1),\qquad q-h=O(1).
+\]
+In particular all but $O(1)$ hull sides are unit contacts. Except
+possibly for the closing side of $P$, all the nonunit hull sides have
+bounded length.
+\end{theorem}
+\begin{proof}
+We have $L=o(R)$ and $L\le q-p+4$. The total degree of the exceptional
+cells other than $P$ is at most $5L$. In particular there are at most
+$L$ pockets other than $P$.
+
+\point{Strips in the outer layer}
+Every rhombus lies outside the open cell $P$. Consider a strip starting
+on a unit hull side or on a side of $P$. At this endpoint the crossed-edge
+line is uniformly within $o(1)$ of the local circle tangent, since both
+convex polygons converge after scaling to the disk. This follows also
+for sides of $P$ of bounded length by using its supporting lines.
+At a hull endpoint the strip travels inward, and at an endpoint on $P$
+it travels outward, in each case within $\pi/6+o(1)$ of the radial
+direction. Such a strip has length $o(R)$, uniformly. Indeed for its
+first $R/10$ units of length the radial direction changes by less
+than $\pi/6$ for large $R$. The radial distance must therefore change
+monotonically with speed at least $1/3$, while the whole layer has
+radial thickness $o(R)$. The strip has to end sooner, and its total
+length is $o(R)$. In particular it cannot join two hull sides or two
+sides of $P$. Indeed the radial directions at the two ends are then
+within $o(1)$ of each other, whereas the two directed edge vectors
+with which the strip starts from its respective ends are opposite.
+At a given boundary both such vectors would be asymptotic to the
+same oriented tangent, counterclockwise for $F$ and clockwise for $P$.
+Moreover, two strips incident to these boundaries cannot cross.
+At any common point both crossed-edge lines would be within $o(1)$
+of the same tangent, violating Lemma~\ref{lem:cross}.
+
+Call a strip joining a unit hull side to $P$ a connecting strip.
+All other strips together number $O(L)$, since each has an endpoint on
+a cell counted by $L$. No strip can cross an added side. Every rhombus is
+a crossing, so
+\begin{equation}\label{eq:crossbound}
+ |\mathcal R|=O(R L+L^2).
+\end{equation}
+When $L\to\infty$ this improves to
+\begin{equation}\label{eq:smallcross}
+ |\mathcal R|=o(R L).
+\end{equation}
+To see this, count pairs of nonconnecting strips by $O(L^2)$.
+For any $\delta>0$ a given nonconnecting strip can meet at most
+$(C\delta+o(1))R$ connecting strips at angular distance between
+$\pi/3$ and $\pi/3+\delta$ modulo $\pi$. Their unit hull sides have
+directions in a bounded number of intervals of total width $O(\delta)$.
+The number of such sides has the stated bound, uniformly in the interval
+locations. In fact their midpoints lie within radial sectors of total
+width $O(\delta)+o(1)$ by the disk limit. Radial projection onto the
+unit circle along the convex hull boundary has angular speed
+$(1+o(1))/R$ per unit of length, as follows by differentiating the
+polar angle along a side whose support distance is $(1+o(1))R$.
+Each pair of strips meets at most once. The total number of other
+crossings is $O_\delta(R)$ by \eqref{eq:area}. First let $L\to\infty$
+and then $\delta\downarrow0$ to get \eqref{eq:smallcross}.
+
+\point{Area needed by a perimeter difference}
+If $P$ is a pocket, enlarge it by adjoining the cap of $K$ cut off by
+its closing chord. Otherwise leave it alone. Write $P^+$ for the result.
+It is convex. Both chord endpoints are extreme points of $K$, so the
+chord line meets $K$ exactly in the chord. Every segment joining a
+point of $P$ to a point of the cap must cross this line there.
+If the arc of $\partial K$ replaced by the chord has length $\ell$, then
+$\per(P^+)=p-1+\ell$ and $\per K\ge q-1+\ell$. In both cases
+\[
+ q-p\le\per K-\per(P^+)\le2\pi R-\per(P^+).
+\]
+All other caps together have area $O(R+L^2)$. To check this, the chords
+of unit length contribute $O(1)$ each, and the other relevant chords
+have total length at most $5L$ by the pocket degree bound. The arc
+corresponding to a chord of length $d=o(R)$ has length $O(d)$ uniformly,
+since the consecutive endpoints on $F$ have angular separation $o(1)$
+and the radial parametrization of $\partial K$ has speed $O(R)$.
+The cap area is therefore $O(d^2)$. The total area of exceptional cells
+other than $P$ is also $O(L^2)$.
+Using $\pi R^2-\area K=O(R)$ and $\area Q\le1$ for a rhombus,
+the isoperimetric inequality gives
+\[
+ \frac R2(L-4)
+ \le\frac R2(2\pi R-\per(P^+))
+ \le\pi R^2-\area(P^+)
+ \le O(R+L^2)+|\mathcal R|.
+\]
+This contradicts \eqref{eq:smallcross} if $L$ is unbounded, after taking
+a subsequence. Hence $L=O(1)$ and \eqref{eq:crossbound} gives
+$|\mathcal R|=O(R)$. Euler's formula yields $v=O(R)$. The same
+isoperimetric estimate gives $q-p\le O(1)$, while $p-4\le W\le2h-q$
+bounds the other difference and $q-h$. The side assertions follow
+from the bound on $L$.
+\end{proof}
+
+\section{The remaining contact graph is a single polygon}\label{sec:layer}
+The next argument uses \emph{global} minimality to improve on the previous
+bounds. In this section $P$ denotes the large cell.
+\begin{theorem}\label{thm:one}
+For all sufficiently large sizes admitting a triangle-free minimizer,
+every triangle-free minimizer with the fewest active pairs has a core consisting
+of the vertices of a convex unit-sided polygon. Its only unit contacts are
+the sides, all vertices are diameter endpoints, and the number of
+diameters lies in $[q-2,q]$. The sides and diameter bars together are
+infinitesimally rigid. All other points are strictly inside this polygon
+and are free. In particular
+\begin{equation}\label{eq:integer}
+ q\le\pi D_n\le \sqrt{q^2+\pi^2},\qquad
+ 0\le\pi D_n-q=O(D_n^{-1}).
+\end{equation}
+\end{theorem}
+
+\subsection{Coincident boundaries}
+All distances in the following local arguments are in the original units.
+Every core vertex outside $P$ has distance at least $a=\sqrt3/2$ from $P$.
+In fact, a closest point in the interior of a unit side is within distance
+$1/2$ of one of its endpoints. The result follows by the Pythagorean
+theorem. A closest vertex gives distance at least one, and no vertex of
+$F$ or of its interior can be strictly beyond the common closing side of
+a pocket.
+
+We also record the interior version used twice below. If $C$ is a
+convex polygon all of whose sides have length one, a site in its open
+interior at distance at least one from each vertex has the closed
+disk of radius $a$ about it inside $C$. Choose a closest boundary point
+and apply the same projection argument on the side containing it,
+or use the distance to a vertex if the minimum is at a vertex.
+In particular the site is at inward distance at least $a$ from
+\emph{every} supporting line, including those whose perpendicular foot
+does not lie on the supporting side. This follows by containment of
+the disk.
+
+If $F$ and $P$ have a vertex $z$ in common, every core vertex within
+distance two of $z$ belongs to $P$ for large $R$. To check this uniformly,
+the supporting normals to both polygons within bounded distance of $z$
+are all within $o(1)$ of the radial vector at $z$. In a fixed bounded
+neighborhood the two boundaries are therefore graphs over their common
+limiting tangent with Lipschitz constants $o(1)$, coinciding at $z$.
+For example one may use the top graphs in coordinates with $z$ vertically
+above the origin, over the interval of horizontal offsets $[-3,3]$.
+Their heights differ by $o(1)$ there, so the distance bound applies.
+Each neighbor of $z$ around $P$ joined by a unit side consequently has
+all its contacts in $P$, and must be a hull vertex by the strict
+averaging property of Proposition~\ref{prop:finite}, since a vertex of
+$P$ cannot be a strict average of other points of $P$. The local
+estimates are uniform over all shared vertices for a fixed large $R$.
+Thus the argument can be repeated without accumulating any error. It propagates
+around the entire unit chain, even for a pocket. Every unit chord
+between vertices of $F$ is a hull side for large $R$, since its shorter
+boundary arc has length $1+o(1)$ and cannot contain two steps of length
+at least one. Thus $P=F$ and the core has no other vertices. In the
+pocket case an endpoint of the unit chain would have just one contact.
+Equilibrium there is impossible, since the contact vector is nearly
+tangent and all incident diameter vectors are nearly radial. The only
+possibility in this case is the polygon in Theorem~\ref{thm:one}.
+
+It remains to exclude disjoint vertex sets. In this case $P$ is an
+ordinary cell, all of whose sides are unit. Its boundary and the hull
+boundary are disjoint, since no core vertex lies on an open hull side
+and a pocket would share its closing side with the hull. They enclose
+a layer of rhombi and a bounded number of exceptional
+cells of bounded degree. We will count the number of rows in this layer
+as a function of angle.
+
+\subsection{Counting the strips that can go around the layer}
+Put
+\[
+ d=q-h,\qquad s=e+h-(2v-2),\qquad r=d+s.
+\]
+These are nonnegative integers. By \eqref{eq:budget},
+\begin{equation}\label{eq:layer-cost}
+ L=q-p+4-2r .
+\end{equation}
+There are $q-t$ contacts between hull vertices. On pinning all hull
+vertices, the remaining $v-q$ vertices have contact rigidity rank
+$2(v-q)$ by Proposition~\ref{prop:finite}. Indeed a flex of these
+contacts extended by zero velocities at the pins preserves every
+diameter too, and an infinitesimal Euclidean motion fixing two distinct
+pins is zero. There is at least one left dependence on these rows, by
+restricting the positive equilibrium stress to the interior columns
+and omitting hull-to-hull rows. This dependence has nonempty support
+because the sides of $P$ are among the remaining contacts.
+Consequently
+\begin{equation}\label{eq:pin}
+ e-(q-t)\ge 2(v-q)+1,\qquad t+r\ge3 .
+\end{equation}
+
+A connecting strip has bounded length. Indeed the proof of
+Theorem~\ref{thm:linear} shows that there are only $O(1)$ other strips,
+and each can cross it only once. Strips meeting either boundary but
+not connecting the two have bounded length for the same reason.
+After taking a subsequence keep the number and endpoint types of all
+nonconnecting strips fixed, and take limits of their lengths divided
+by $R$. Call those with positive limiting length the long strips and
+denote their number by $m$. Both ends of each long strip are on small
+exceptional cells, meaning cells in $\mathcal E$ other than $P$.
+
+We claim that
+\begin{equation}\label{eq:longm}
+ m\le 2(q-p)+7 .
+\end{equation}
+Of the $q$ hull sides at most $p$ can be paired with sides of $P$ by
+connecting strips. Each remaining side either belongs to a small
+exceptional cell or starts a strip ending at such a cell. These are
+distinct small-cell side occurrences, also distinct from the two ends
+of each long strip. To see distinctness, a side with a rhombus on one
+side is the end of a unique strip there, and a hull side of an
+exceptional cell has no adjacent rhombus. Thus if $f$ denotes the number
+of small exceptional cells,
+\[
+ 2m+q-p\le\sum_{Q\in\mathcal E\setminus\{P\}} k_Q
+          =L+4f-2t\le5L-2t .
+\]
+Substituting \eqref{eq:layer-cost} gives
+$m\le2(q-p)+10-5r-t\le2(q-p)+7$ by \eqref{eq:pin}.
+
+\subsection{Thickness as a function of angle}\label{sec:thick}
+In this section we parametrize rays by the \emph{radial} angle $\theta$.
+Write $\rho_F,\rho_P$ for the radial functions in the original units,
+and put $H_R=\rho_F-\rho_P$.
+\begin{lemma}\label{lem:layer-structure}
+After extraction there are $m$ circular intervals $I_j$ of positive
+length at most $\pi/3$, and fixed angles $\alpha_j$, such that
+$|\theta-\alpha_j|\le\pi/6$ on $I_j$ with a suitable lift. Away from
+a finite set of endpoints put
+\[
+ k(\theta)=\#\{j:\theta\in I_j\},\qquad
+ H(\theta)=\sum_{j:\theta\in I_j}\cos(\theta-\alpha_j).
+\]
+Then $k\ge1$, the function $H$ extends continuously across the endpoints,
+and $H_R\to H$ uniformly. Furthermore
+\begin{align}
+ q-p&\le\int_0^{2\pi}H(\theta)\,\dd\theta+o(1),\label{eq:per-diff}\\
+ \#\{\text{sites strictly outside }P\}
+   &=R\int_0^{2\pi} k(\theta)\,\dd\theta+o(R).\label{eq:pop}
+\end{align}
+\end{lemma}
+\begin{proof}
+All but $O(1)$ hull sides start connecting strips, by the bound on
+the other strips and on small-cell degrees. Each such strip gives a
+translation from its hull edge to its parallel edge on $P$, a sum of
+a bounded number of unit steps. Hence the two radial functions differ
+by $O(1)$ uniformly. In detail, the hull midpoints starting such strips
+have bounded gaps along the hull boundary, and the two boundary graphs
+on bounded tangential intervals have slopes $o(1)$ in radial coordinates.
+Equivalently, the two radial functions are piecewise differentiable
+with $|\rho'_F|+|\rho'_P|=o(R)$ since the angle between each normal and
+the radius tends uniformly to zero. The midpoint comparison therefore
+extends to all angles within $O(1/R)$.
+
+Every nonconnecting strip has all but $O(1)$ steps crossing connecting
+strips, by pairwise single crossing. Those steps are parallel to nearby
+hull sides, hence within $o(1)$ of the local tangent. Along a given
+strip their travel signs agree, because the directions of travel lie
+within $\pi/6$ of a fixed axis and the direction of the crossed edges
+is fixed. More explicitly, orient the axis with angle $\alpha+\pi/2$
+when the unoriented crossed-edge line has angle $\alpha$. On a step
+tangent up to $o(1)$ the radial angle belongs to one of the intervals
+of radius $\pi/6+o(1)$ about $\alpha,\alpha+\pi$. These intervals are
+separated by a fixed positive angle, and successive positions change
+radial angle by $O(1/R)$. The bounded number of remaining steps cannot
+bridge the gap. Reverse the strip if necessary so that almost all its
+steps follow the positive tangent, increasing angle by $(1+o(1))/R$
+per step. This gives for each long strip a limiting interval $I_j$ and
+an outward crossed-edge direction $\ve(\alpha_j)$ as asserted. A short
+nonconnecting strip of length $o(R)$ has its angles collapse to a point.
+
+Here is a verification that these multiplicities count the rows.
+Call a step of a nonconnecting strip ordinary if it crosses a connecting
+one. A connecting strip stays within angular distance $O(1/R)$ of
+its hull side. The ordinary steps of a long strip therefore meet
+distinct connecting strips at hull angles agreeing with the angles
+of the steps up to $O(1/R)$. The number of ordinary steps is
+$R|I_j|+o(R)$. Agreement in the number alone would leave open the
+possibility of gaps in the crossing list. We check their order as well.
+
+Cut the layer along all connecting strips. They are disjoint simple
+arcs between the two boundary cycles, meeting the cycles only at
+their ends. Cutting along one opens the annulus into a disk. In the
+disk the remaining disjoint arcs must be in matching order at both
+ends, by planar separation. Thus each component between successive
+arcs has exactly those two connecting arcs on its sides. Any
+nonconnecting strip crosses each of these arcs at most once and
+never meets their endpoints. On entering a component it must either
+end there or next cross the other side. Hence its crossings form an
+interval of the cyclic list in one order or the other. This applies
+also to a strip starting or ending on a boundary cycle, in the gap
+between two connecting arcs. For a long strip, its ordinary steps
+follow the positive tangent in the chosen orientation. Consecutive
+crossings have angle gaps $O(1/R)$ apart from boundedly many
+intervening steps, whose total angular variation is also $O(1/R)$.
+Its limiting interval in the list is precisely $I_j$.
+Take limits of all interval endpoints, retaining also the finitely
+many collapsed intervals. On any closed angular subinterval avoiding
+these limiting endpoints, the crossing list of every connecting
+strip comprises exactly the long strips in the displayed formula.
+The inward unit translation at each crossing has radial component
+$-\cos(\theta-\alpha_j)+o(1)$. Replacing the radial component of the
+translation by the difference of radial functions costs $o(1)$,
+by bounded length and the radial derivative estimate.
+
+For clarity about uniformity, let $\theta_i$ be the angle of a
+connecting hull midpoint and $A_i$ the list of nonconnecting strips
+it crosses. Let $\alpha_{j,R}$ be any argument of the unoriented
+crossed-edge line of strip $j$, including the short strips. Then
+\[
+ H_R(\theta_i)
+   =\sum_{j\in A_i}|\cos(\theta_i-\alpha_{j,R})|+o(1)
+\]
+uniformly in $i$. In fact every translation step from the hull to
+$P$ has strictly inward radial projection by the cone bound, and is
+parallel to the crossed-edge line of the other strip. The lists have
+bounded cardinality and boundedly many changes in a circuit. Successive
+midpoints have bounded gaps in physical length so that $H_R$ varies
+by $o(1)$ across a change, by \eqref{eq:polar}. Between changes each
+sum is uniformly Lipschitz in angle. Summing the resulting bounds
+along a shorter circular arc gives, with $C$ fixed,
+\[
+        |H_R(\theta)-H_R(\theta')|
+            \le C\,\dist_{\T}(\theta,\theta')+o(1)
+\]
+uniformly, with angular distance on the circle. Here we extended from
+the midpoints by $|\rho'_F|+|\rho'_P|=o(R)$ and their mesh $O(1/R)$.
+Thus the values on the regular intervals have a unique continuous
+extension and the convergence is uniform, also over collapsing intervals.
+Every connecting
+strip has at least one step. This gives $k\ge1$ on the regular intervals.
+
+For the perimeter estimate let $h_F,h_P$ denote support functions.
+Uniformly in the normal angle $\theta$,
+$h_F(\theta)-h_P(\theta)=H(\theta)+o(1)$. Indeed compare the two
+radial functions on the maximizing ray for each support function in
+turn. Both maximizing angles are $\theta+o(1)$, and $H_R\to H$
+uniformly with $H$ continuous. Integrate by Cauchy's formula and use
+$q\le\per F$, $p=\per P$.
+
+Finally the number of rhombi equals the sum of the lengths of the
+nonconnecting strips up to $O(1)$, since crossings of two such strips
+are bounded in number and connecting strips do not meet one another.
+This sum is $R\sum_j |I_j|+o(R)$. Euler gives
+$v-p=|\mathcal R|+(q-p)+2-r-t+f=|\mathcal R|+O(1)$, using
+$q-p=O(1)$ and \eqref{eq:layer-cost}. There are $O(1)$ extra free sites outside $P$.
+In fact small exceptional cells and the caps of the boundedly many
+nonunit hull sides have bounded diameters. The caps of unit sides have
+height $o(1)$ and cannot accommodate another site, since every point
+of such a cap is less than one from an endpoint for large $R$.
+This proves \eqref{eq:pop}.
+\end{proof}
+
+\subsection{A pair of opposite arcs with extra room}
+Call an angle regular if it avoids the finite exceptional set of
+Lemma~\ref{lem:layer-structure}. At regular angles put
+\[
+ W_0(\theta)=H(\theta)-a k(\theta)\ge0,\qquad b_0=1-a .
+\]
+The following numerical margin is useful. It comes from the bounded
+number of possible long strips, rather than a presumed regular spacing
+of the exceptional cells.
+
+\begin{lemma}\label{lem:spare}
+There is an angle $\theta$, regular together with its antipode, with
+\[
+ W_0(\theta)+W_0(\theta+\pi)> b_0.
+\]
+\end{lemma}
+\begin{proof}
+Suppose the reverse weak inequality holds at every such pair. Write
+$K_*=(2\pi)^{-1}\int k\ge1$. Then
+\begin{equation}\label{eq:allowance}
+ \int W_0\le\pi b_0,\qquad
+ q-p\le 2\pi aK_*+\pi b_0+o(1).
+\end{equation}
+Pass to a subsequence with $q-p$ constant. Either $K_*=1$ or $K_*\ge2$.
+Indeed the range of $H$ on an interval with $k=1$ is contained in
+$[a,1]$, while $k\ge2$ requires $H\ge2a>1$. Continuity precludes
+both types. In fact the assumed reverse bound gives $0\le W_0\le b_0$
+at all regular angles by continuity on intervals, so $H$ lies in the
+disjoint intervals $[ak,ak+b_0]$ and $k$ must be constant on the
+regular set. For $K_*=1$, the second bound in \eqref{eq:allowance}
+gives $q-p\le5$, since $\pi(1+a)<6$. Thus $m\le17$ by
+\eqref{eq:longm}. For $K_*\ge2$ we have
+\[
+ m\le4\pi a K_*+2\pi b_0+7\le 18K_*.
+\]
+In both cases $m\le18K_*$.
+
+No interval $I_j$ can have $\alpha_j$ in its interior. Otherwise at
+$\theta=\alpha_j+x$ the contribution from this strip alone to $W_0$
+is $b_0-O(x^2)$. On a sufficiently short open interval immediately
+to the right, the opposite list of strips is fixed and nonempty.
+Each of those cosines is at least $a$, so each must tend to $a$ as
+$x\downarrow0$. Its right derivative at that point must be $1/2$,
+since it stays at least $a$ and its argument tends to $\pm\pi/6$.
+This contradicts the assumed bound for small positive $x$.
+
+Hence each interval has length $\ell_j\le\pi/6$, and its contribution
+to $\int W_0$ is at least
+\[
+ f(\ell_j)=\int_{\pi/6-\ell_j}^{\pi/6}(\cos y-a)\,\dd y
+           =\tfrac12(1-\cos\ell_j)-a(\ell_j-\sin\ell_j).
+\]
+This function is convex on $[0,\pi/6]$ with $f(0)=0$.
+Since $\sum_j\ell_j=2\pi K_*$, Jensen's inequality and $m\le18K_*$
+give
+\[
+ \int W_0\ \ge\ m f(2\pi K_*/m)
+ \ \ge\ 18K_* f(\pi/9)
+ \ \ge\ 18f(\pi/9)>\pi b_0.
+\]
+For the last strict comparison one can use $x=\pi/9$ and
+$f(x)\ge x^2/4-x^4/48-a x^3/6$. Even this lower bound times $18$
+exceeds $0.432$, whereas $\pi b_0<0.422$, using
+$3.14159<\pi<3.14160$ and $0.86602<a<0.86603$.
+This contradicts \eqref{eq:allowance}.
+\end{proof}
+
+\subsection{Repacking outside the large cell}\label{sec:repack}
+\begin{lemma}\label{lem:repack}
+Under the hypotheses of Lemma~\ref{lem:layer-structure}, a pair of arcs
+as in Lemma~\ref{lem:spare} gives a unit-separated set of at least the
+original cardinality and strictly smaller diameter.
+\end{lemma}
+\begin{proof}
+Retain all sites of the closed polygon $P$, and discard the sites outside
+it. We will replace the latter with a strictly larger number. There is
+an interval $I$ of fixed positive length, disjoint from its antipodal
+copy, and a constant $z>0$ such that on a neighborhood of $\overline I$
+both row counts are constant and
+\begin{equation}\label{eq:move}
+ W_0(\theta)+z>b_0,\qquad W_0(\theta+\pi)-z>0 .
+\end{equation}
+At every regular angle each cosine contributing to $H$ is strictly
+larger than $a$, since equality is possible only at an interval endpoint.
+In particular $W_0>0$ there. At the angle in Lemma~\ref{lem:spare}
+choose $z$ strictly between
+$\max(0,b_0-W_0(\theta))$ and $W_0(\theta+\pi)$.
+Continuity on the two regular intervals gives \eqref{eq:move}.
+Choose a continuous
+function $b(\theta)$ with $b(\theta+\pi)=-b(\theta)$, equal to $z$ on
+$I$ and zero away from those two neighborhoods, tapering linearly
+between the values. This gives $W_0+b>0$ at all regular angles because
+even the full negative shift is allowed on the opposite neighborhood.
+Consequently $H+b\ge a$ everywhere by continuity.
+
+\point{The available height}
+In a boundary interval with $k$ rows, measure height from $\partial P$
+outwards. On the angle set where we insert points we will stay a
+fixed positive distance below
+\[
+ H(\theta)+b(\theta)=ka+W_0(\theta)+b(\theta).
+\]
+On a closed subinterval $I_0\subset I$ of positive length this height
+exceeds $(k-1)a+1$ by some fixed positive margin. This is the only
+interval where we need more points per unit of boundary length than
+the number of rows. Elsewhere, apart from an arbitrarily short union of
+intervals about the exceptional angles, the available height
+exceeds $ka$ by a uniform positive amount. The omitted intervals can
+be chosen after the margin on $I_0$ has been fixed.
+
+\point{A flat block}
+On a fixed long block of consecutive sides of $P$, use coordinates with
+the first vertex at the origin, horizontal direction the boundary tangent
+there and vertical direction outward. On every block of fixed length,
+the vertices of $P$ are uniformly at $(j,0)+o(1)$ for integer $j$,
+by the uniform control of its normals. Take the tangent to be the line
+of the first side, so $P$ is below it. On an ordinary block place
+$k$ rows at heights $j(a+\epsilon)$, $1\le j\le k$, with horizontal
+spacing one, alternating horizontal offsets $1/2,0,1/2,0,\ldots$.
+Here $\epsilon>0$ is fixed sufficiently small for the height margin.
+The first row has distance strictly greater than one from the vertices
+of $P$ for large $R$, by the half-unit offset. A site of the interior
+of $P$ has depth at least $a$ from $\partial P$ by the nearest-side
+argument, since all sides of $P$ are unit. It is therefore also safely
+separated. Higher rows and all adjacent row pairs satisfy the required
+distance bounds directly.
+
+On $I_0$ place the first $k-1$ rows as above, but put the last row at
+alternating heights
+\[
+ (k-1)(a+\epsilon)+1+\epsilon,\qquad
+ (k-1)(a+\epsilon)+1+\epsilon+\sigma ,
+\]
+with $\sigma>0$ fixed and small, and constant horizontal spacing
+$\sqrt{1-\sigma^2}$. Take $\sigma<1/2$. Neighboring points in this
+row are one apart, second neighbors are farther apart, and the
+vertical separation from all previous rows or from $P$ exceeds one.
+This also works for $k=1$. Choose $\sigma$ using just the original
+margin on $I_0$, then decrease $\epsilon$ as needed. In particular
+the extra linear density
+\[
+ \delta=(1-\sigma^2)^{-1/2}-1>0
+\]
+is independent of the small intervals we omitted.
+
+\point{Joining the blocks and counting}
+For precision, partition the retained arcs of $\partial P$ into blocks
+of $B$ full unit sides, discarding a remainder of at most $B+2$ per arc.
+The integer $B$ is fixed before sending $R$ to infinity. Leave an empty
+horizontal margin of three at each end of each block in all rows.
+All positions within any fixed distance of a block see the same straight
+boundary up to $o(1)$ as $R\to\infty$, uniformly. In particular every
+nearby vertex of $P$ has its stated integer-coordinate approximation
+also at these margins. Locations in different blocks are more than
+one apart. Indeed their projections onto the boundary along rays from
+the origin differ in arclength by at least $6-o(1)$ in either direction.
+This uses that radial and outward normal directions differ by $o(1)$,
+so the radial footprint of each inserted point has boundary arclength
+within $o(1)$ of its block abscissa. More precisely, the point of the
+block at arclength $x$ from its first vertex has local coordinates
+$(x,0)+o(1)$ uniformly in $0\le x\le B$. The segment to a new point
+at $(x,y)$ has bounded length and tangential component $o(1)$ with
+respect to the radial frame there. Its endpoint angles therefore differ
+by $o(1/R)$, giving footprint error $o(1)$ by \eqref{eq:polar} and
+radial height $y+o(1)$ above the boundary. Points a distance at most one apart
+at radii $(1+o(1))R$ would have the shorter of these arclengths at
+most $1+o(1)$. The same argument localizes any possible conflict with
+a vertex of $P$ to the fixed-length block and its immediate vicinity.
+
+The boundary length of each fixed angular interval $J$ is
+$R|J|+o(R)$. There are only finitely many retained intervals, which
+we split also at the ends of $I_0$ and at any change of $k$.
+An ordinary block contains at least $k(B-7)$ new points, since each
+row has spacing one on an interval of length $B-6$. A block on $I_0$
+contains at least $k(B-7)+\delta(B-6)$ by the smaller last-row spacing.
+Thus the resulting count divided by $R$ is at least
+\[
+ \int_{\text{retained angles}} k(\theta)\,\dd\theta
+       +\delta |I_0|-O(1/B)-o(1).
+\]
+The constant in $O(1/B)$ only needs a bound on $k$ and the fixed
+spacing in the last row. First make the omitted integral less than
+$\delta |I_0|/4$, then choose $B$ sufficiently large. By \eqref{eq:pop}
+this gives more than the discarded population for all large $R$.
+
+\point{The diameter}
+Every retained or inserted point of radial angle $\theta$ has radius
+at most
+\begin{equation}\label{eq:radial}
+ \rho_F(\theta)+b(\theta)-\epsilon_0
+\end{equation}
+for one fixed $\epsilon_0>0$. For inserted points this follows from
+the strict height margins, the uniform convergence of $H_R$ and the
+flat-block approximation. For retained points it follows from
+$H+b\ge a$ by continuity. Suppose that pairs at distance at least
+$2R$ existed along a subsequence. The disk limit forces both radii
+to be $(1+o(1))R$ and their angles $\theta,\theta'$ to be opposite
+up to $o(1)$. Project on the unit vector along the difference of
+the two points. Its dot products with their radial unit vectors are
+$1+o(1)$ and $-1+o(1)$, respectively. Applying \eqref{eq:radial}
+and comparing with the two points on $\partial F$ on the same rays
+bounds the distance by
+\[
+ 2R+b(\theta)+b(\theta')-2\epsilon_0+o(1)
+       =2R-2\epsilon_0+o(1).
+\]
+This is impossible. Take any required number of the resulting points,
+rescaling down if necessary to make the minimum distance one.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:one}]
+The disjoint case is impossible by the two preceding lemmas, so the
+core is the single polygon. Its unit sides also exclude free sites in
+the caps of $K$ outside $F$, as in the proof of
+Lemma~\ref{lem:layer-structure}. The rank count gives $h\ge q-2$ because $v=e=q$, and the mixed
+rigidity and terminal assertions follow from Proposition~\ref{prop:finite}.
+For consecutive diameter directions in projective order, a head and
+a tail each either stay fixed or move forward one hull side, by the
+terminal word in the appendix. Therefore the change of the diameter
+vector is at most two, including at the wrap after reversing the first
+diameter. For an angular gap $\Delta$ this says
+$2D_n\sin(\Delta/2)\le2$. Every direction lies within
+$\arcsin(1/D_n)$ of a diameter direction modulo $\pi$. Projecting
+that diameter gives
+\[
+     \sqrt{D_n^2-1}\le\operatorname{width}_F(\theta)\le D_n.
+\]
+Integration over $[0,\pi]$ gives
+$\pi\sqrt{D_n^2-1}\le q\le\pi D_n$, which is \eqref{eq:integer}.
+Every subsequence of putative failures at unbounded sizes would admit
+the further subsequences just analyzed, so the assertion holds for
+all sufficiently large bad sizes.
+\end{proof}
+
+\section{A positive proportion of the integers}\label{sec:density}
+Recall that $\mathcal G$ consists of the sizes $n\ge2$ for which
+\emph{every} minimizer has a unit equilateral triangle.
+\begin{theorem}\label{thm:density}
+The lower asymptotic density satisfies
+\[
+ \liminf_{N\to\infty}\frac{|\mathcal G\cap[2,N]|}{N}
+ \ \ge\ 1-\sqrt{1-\big(1/\pi-1+\sqrt3/2\big)^2}
+ \ >\ 0.017 .
+\]
+In particular there are arbitrarily long intervals of consecutive good sizes.
+\end{theorem}
+\begin{proof}
+For a sufficiently large bad size $n$, use the polygon given by
+Theorem~\ref{thm:one}. The only use of that theorem in this proof is
+the existence of the specified polygon and the diameter estimate.
+By \eqref{eq:integer},
+$0\le\pi D_n-q\le\pi^2/(\sqrt{q^2+\pi^2}+q)<1$ for sufficiently
+large $q$. Label $n$ by $q=\lfloor\pi D_n\rfloor$.
+All bad sizes with the same label satisfy
+\begin{equation}\label{eq:band}
+ \frac{q^2}{4\pi a}\le n
+       \le \frac{q^2}{4\pi a}+\frac q2+1+\frac{\pi}{4a}.
+\end{equation}
+For the lower bound use \eqref{eq:lattice} and $q\le2\pi R$.
+For the upper bound the packing inequality of Oler~\cite{oler} suffices.
+Here is a direct verification for a unit-sided hull. Use the truncated
+Voronoi cells from \eqref{eq:packing}. The cells of free sites are
+entirely in the hull by the depth bound $a$. At a hull vertex with
+interior angle $\gamma$, start with the circular sector of angle
+$\gamma$. Within radius $1/\sqrt3$ the hull agrees with this sector.
+Indeed each of the two boundary directions follows a unit edge and
+the remaining boundary cannot enter the open disk of radius $1/\sqrt3$
+there. For a nonincident unit side the distances of both endpoints
+to the vertex are at least one, so the side stays at distance at least
+$a$. Indeed for endpoints $u,v$ relative to the given vertex the
+squared norm of $(1-t)u+tv$ is at least $1-t(1-t)\ge3/4$.
+Each cap removed inside the sector is full or half. The two
+neighbors on the incident sides make half caps, while a different
+site giving a cap is at distance $d\le 2/\sqrt3$ and makes an angle
+$\alpha$ with each incident ray satisfying
+$d^2+1-2d\cos\alpha\ge1$. Thus
+$\cos\alpha\le d/2\le1/\sqrt3$, keeping a full cap inside the sector.
+The half caps and full caps have disjoint angular interiors. The
+cap-area bound per unit of angle in \eqref{eq:packing} applies equally
+to half caps. The retained area in this sector is consequently at least
+$a\gamma/(2\pi)$. Summing the $q$ angles gives $(q-2)\pi$, so
+\[
+ a(n-q)+a(q-2)/2=a(n-q/2-1)
+ \le\area F\le\frac{\pi D_n^2}{4}
+ \le\frac{q^2+\pi^2}{4\pi},
+\]
+proving \eqref{eq:band}. Consecutive bands have starting points
+separated by $(2q+1)/(4\pi a)$, less than their leading width $q/2$.
+They do overlap. The next construction is what produces good sizes.
+
+\point{Adding points at a controlled cost}
+Fix $0<\sigma<1/\pi-1+a$ and choose $b_0=1-a<b_-<b_+=b_-+\sigma<1/\pi$.
+Take a closed interval of radial angles of length $l<\pi$.
+Keep all free sites and the hull vertices outside this interval.
+The deleted vertices are consecutive and number $Rl+o(R)$ by
+\eqref{eq:polar}. Use the chain of sides with both endpoints deleted
+and split it into blocks of $B$ full sides, dropping fewer than $B$
+remaining sides. In the coordinates of the first side of each block
+used in \sref{sec:repack}, place points with local coordinates
+\[
+   (3+j d_\sigma,\ b_-+(j\bmod 2)\sigma),
+   \quad d_\sigma=\sqrt{1-\sigma^2},\quad
+   0\le j\le\left\lfloor(B-6)/d_\sigma\right\rfloor,\quad j\in\mathbb Z .
+\]
+Consecutive points have distance one, and all other pairs in the block
+have horizontal distance at least $2d_\sigma>1$. All free sites lie at
+least $a$ inside every supporting line, so their separation from the
+row is at least $a+b_->1$. The radial footprints of the new points
+lie at least $3-o(1)$ arclength from either end of their own block by
+the calculation in \sref{sec:repack}. A pair at distance at most one
+near radius $R$ has footprint separation at most $1+o(1)$ in the shorter
+direction. This excludes conflicts between blocks and with any retained
+hull vertex.
+The new points lie at distances at most $b_++o(1)$ from $F$, by
+approximating the boundary within each block by its first side line.
+A pair of new points has distance at most $(2\sin(l/2)+o(1))R<2R$,
+since their angles stay within an $o(1)$ enlargement of the interval.
+Hence the full diameter is at most $D_n+b_++o(1)$.
+
+There are $Rl/B+o(R)$ blocks for fixed $B$, each yielding at least
+$(B-6)/d_\sigma$ points. Subtracting the deleted vertices, the gain
+in population is at least
+\[
+ Rl\left((1-\sigma^2)^{-1/2}-1\right)-O(R/B)-o(R).
+\]
+Consequently for any fixed
+$c<\tfrac12((1-\sigma^2)^{-1/2}-1)$, with $c>0$, choose $l$ sufficiently
+close to $\pi$ and then $B$ sufficiently large. For all large bad $n$
+we have
+\begin{equation}\label{eq:add}
+ D_{n+\lfloor cq\rfloor}\le D_n+b_++o(1)<(q+1)/\pi .
+\end{equation}
+Here $q=2\pi R+o(R)$, and the last strict inequality uses
+$D_n=q/\pi+O(1/q)$ and the fixed gap $1/\pi-b_+>0$.
+If the construction gives more points than required we keep any
+subset of the required size. A comparison packing only has to be
+unit-separated, whether or not it contains a unit triangle.
+
+\point{Counting the good intervals}
+For each occurring large label $q$ let $N_q$ be its last bad size,
+which exists by \eqref{eq:band}. Monotonicity of $D_n$ follows by
+taking a subset of a larger comparison packing. For
+$1\le j\le\lfloor cq\rfloor$, \eqref{eq:add} gives
+\[
+      q\le \pi D_{N_q}\le\pi D_{N_q+j}
+         \le\pi D_{N_q+\lfloor cq\rfloor}<q+1.
+\]
+If $N_q+j$ were bad, its label would have to be $q$, contrary to
+the definition of $N_q$. Thus all these sizes are good. The guaranteed
+intervals are disjoint for different labels, since the same display
+gives a distinct value of $\lfloor\pi D_n\rfloor$ on each one.
+
+For the count let $\mathcal Q_N$ consist of the labels represented by
+at least one bad size between a fixed sufficiently large threshold
+and $N$, and put $S_N=\sum_{q\in\mathcal Q_N}q$. Each $q$ is
+$O(\sqrt N)$ by \eqref{eq:band}, so there are $O(\sqrt N)$ labels.
+Let $G_N$ and $B_N$ count the good and bad sizes from $2$ to $N$.
+Each label contributes at most $q/2+O(1)$ bad sizes. For every
+label except possibly the largest, its entire guaranteed good interval
+precedes the first bad size with the next represented label, by
+monotonicity. Losing the largest interval and rounding errors costs
+only $O(\sqrt N)$. Including the finitely many initial sizes gives
+\[
+  B_N\le \tfrac12 S_N+O(\sqrt N),\qquad
+  G_N\ge c S_N-O(\sqrt N).
+\]
+Consequently $G_N\ge 2c(N-1-G_N)-O(\sqrt N)$, giving lower density
+at least $c/(1/2+c)$. Let $c$ and then $\sigma$ increase to their
+respective upper limits. If there are only finitely many bad sizes,
+the conclusion is immediate. Otherwise the displayed good intervals
+have unbounded lengths.
+\end{proof}
+
+\point{Fixed parameters already above $1.7\%$}\label{ex:parameters}
+For a check without optimizing the parameters, take
+\[
+ b_-=0.134,\qquad b_+=0.3182,\qquad \sigma=0.1842,\qquad
+ l=\frac{999}{1000}\pi,\qquad B=300\,000.
+\]
+Then $a+b_->1$ and $\pi b_+<1$. We may even round the horizontal
+spacing \emph{up} to $d=0.9829$, since $d^2+\sigma^2=1.00002205$.
+The count with margins, divided by $q$, gives a limiting lower bound
+for the gain of
+\[
+ \frac{999}{2000}\left(\frac{1-6/300\,000}{0.9829}-1\right)
+       >0.00867 .
+\]
+Thus $c=0.00867$ works for all sufficiently large bad sizes, and
+$c/(1/2+c)>0.01704$. The large fixed $B$ buys a small per-site loss
+at block ends. The proof only needs the local flattening error to tend
+to zero at this fixed $B$. These choices give no effective threshold
+for $n$.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=1.13cm,y=1.03cm,>=Stealth,font=\small]
+\fill[ink!5] (-.25,-1.45) rectangle (8.25,-.866);
+\draw[ink!60,dashed] (-.25,-.866)--(8.25,-.866);
+\node[ink] at (4,-1.15){Region available to the retained interior sites};
+\draw[ink] (-.25,0)--(8.25,0);
+\foreach \i in {0,...,8}{
+   \draw[ink,fill=white] (\i,0) circle (1.8pt);
+}
+\foreach \i in {0,...,7}{
+   \coordinate (z\i) at ({.55+.9829*\i},{.134+.1842*mod(\i,2)});
+}
+\draw[accent,thick] (z0)--(z1)--(z2)--(z3)--(z4)--(z5)--(z6)--(z7);
+\foreach \i in {0,...,7}{\fill[accent] (z\i) circle (2.2pt);}
+\draw[fire,<->] (-.59,-.866)--(-.59,0) node[midway,left]{$a$};
+\draw[fire,<->] (8.57,-.866)--(8.57,.134) node[midway,right]{$a+b_-$};
+\draw[fire,dotted] (z0)--++(0,.72) (z1)--++(0,.5358);
+\draw[fire,<->] (.55,.76)--(1.5329,.76) node[midway,above]{$d$};
+\node[accent,anchor=west] at (2.2,.83){New row with alternating heights};
+\node[ink] at (4,-.38){Old vertices on the supporting line};
+\end{tikzpicture}
+\caption{Inside a flat block the open circles are removed. Height difference
+$\sigma$ permits horizontal spacing $d<1$ with consecutive distances at least one.}
+\end{figure}
+
+\clearpage
+\section{An audit against four stress tests}\label{sec:audit}
+This section records which implications are essential, and which
+seemingly plausible shortcuts would be invalid. The proofs of the
+two claims are Theorems~\ref{thm:one} and~\ref{thm:density}, with the
+finite reduction proved in Appendix~\ref{sec:rigidity}.
+
+\subsection{The density of the good sizes}\label{sec:audit-density}
+There are three separate inputs to the count.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item The true minimum $D_n$ over all sets is bounded above by a
+lattice competitor. If $D_{\rm lat}(n)$ denotes the restricted minimum,
+the direction used is
+$D_n\le D_{\rm lat}(n)\le 2\sqrt{an/\pi}$.
+This gives a lower bound on $n$ in terms of $D_n$.
+\item At a large bad size, the structural theorem and projection of
+actual diameters label the size by $q=\lfloor\pi D_n\rfloor$.
+Equation~\eqref{eq:band} charges at most $q/2+O(1)$ bad sizes to that
+label. The $O(\sqrt n)$ uncertainty is fully present in this charge.
+Subtracting the endpoints of adjacent bands would give no positive
+fraction of good sizes.
+\item A new comparison packing, constructed from the \emph{last}
+bad size $N_q$ at label $q$, has at least $N_q+\lfloor cq\rfloor$
+points and diameter strictly below $(q+1)/\pi$. Thus each following
+size in this interval has the same integer part of $\pi D_n$.
+A bad size there would contradict lastness. This supplies an interval
+of order $\sqrt n$ matching the scale of the uncertainty.
+\end{enumerate}
+The allowable limiting vertical oscillation of the new row is
+$\sigma_* =1/\pi-(1-a)$. The limiting gain per unit horizontal length
+is $(1-\sigma_*^2)^{-1/2}-1$. One can approach half a circuit, so
+$c$ can approach half this gain. The final fraction is
+\[
+ \frac{c}{1/2+c}\ \longrightarrow\
+       1-\sqrt{1-\sigma_*^2}=0.01713658076\ldots.
+\]
+For an elementary check of the advertised $1.7\%$, the bounds
+$a>0.86602$ and $\pi<3.14160$ give
+$\sigma_*>0.1843$ and $0.1843^2>1-0.983^2$.
+
+No hypothesis about the frequency, average size or strict positivity
+of jumps in $D_n$ enters this reasoning. The subset operation occurs
+only to bound an unrestricted minimum from above. In particular
+we never infer that a triangle-free minimizer of a smaller size can
+be obtained from an unspecified larger minimizer on a plateau. The
+new comparison packing can contain unit triangles. Only a
+hypothetical minimizer at an intervening \emph{bad} size must supply
+the special polygon, and it supplies its own.
+
+\point{An independent way to separate the two claims}
+Let $\mathcal P$ be the sizes admitting \emph{some} unrestricted
+minimizer whose hull has unit sides and whose vertices are all
+diameter endpoints. Even without the structural theorem,
+Section~\ref{sec:density} proves the stated lower density for
+$\mathbb N\setminus\mathcal P$. Indeed the cyclic diameter word gives
+\eqref{eq:integer} for every such hull by the projection argument at
+the end of Section~\ref{sec:layer}. The packing and replacement
+arguments use only separation for the interior sites and work unchanged
+if those sites have contacts. Use membership in $\mathcal P$ in place
+of badness in the last-label count. Theorem~\ref{thm:one} is what
+allows us to conclude that every sufficiently large size outside
+$\mathcal P$ is good.
+
+\subsection{The face sum on a grid, and non-simple outside walks}
+Let $u=(1,0)$, $v'=(\cos 61^\circ,\sin61^\circ)$, and take
+$iu+jv'$ for $0\le i,j\le w$ integral. Each of the $w^2$ cells has
+directed sides $u,v',-u,-v'$. At every generic direction cut $\xi$
+the two counts on the cell are exactly $2,2$. With
+$\Delta_\xi(Q)=\sum_{u'\text{ on }Q}s_\xi(u')$, the full computation is
+\[
+ \sum_Q \#\{+\}=\sum_Q\#\{-\}=2w^2,\qquad
+ \left|\sum_Q\Delta_\xi(Q)\right|
+   \le\sum_Q|\Delta_\xi(Q)|\le\sum_Q(k_Q-4),
+ \qquad 0\le0\le0 .
+\]
+Cancellation leaves $w$ copies of each of the four directed sides,
+giving $2w$ positives and $2w$ negatives on the outside. The graph
+has $(w+1)^2$ vertices, $2w(w+1)$ contacts and outside walk length
+$4w$. With these boundary subdivisions the Euler expression is
+$4(w+1)^2-4w(w+1)-4w-4=0$. The actual number of extreme vertices is
+four. One cannot replace the subdivided length by the number four
+in this formula while keeping the same graph.
+
+The unmodified grid has only one diameter,
+$2w\cos(30.5^\circ)$, with just two endpoints. In particular
+$2v-2-e-h=2w-1>0$, violating Proposition~\ref{prop:finite}. Its area
+excess is $w^2(\sin61^\circ-a)$, which also violates \eqref{eq:area}
+for large $w$. These two observations alone would not address a
+patch with angle tending to $60^\circ$ embedded in another configuration.
+
+\point{Why spatial localization matters}
+On the isolated grid all sides in the exceptional sum are absent.
+If $B_R$ counts the subdivided outer sides, \eqref{eq:meet} reads
+$M_R=A B_R$. The outside directions occur in just four atoms, so the
+signed strip term can cancel the jump of the outside term at a
+tangent cut. For a putative optimal sequence, the diameter endpoints
+force the limiting outside edge count to sit on the circle with
+nonatomic position and a rotating tangent. Lemma~\ref{lem:atomic}
+then prevents the strip term from cancelling that jump at almost
+every boundary point. The two one-sided limits in Lemma~\ref{lem:sat}
+give $w(x)\ge b(x)+|m(x)|$. The global budget forces equality
+$w=b$ and $m=0$. The need to match this last identity around the
+\emph{whole} circle is the source of the contradiction in
+Section~\ref{sec:full}. The individual rhombus inequality is an
+equality throughout the argument.
+
+\point{Pockets, bridges, spurs and defects}
+No line-splitting argument is applied to a nonconvex face walk.
+Strict averaging from Proposition~\ref{prop:finite} excludes an interior
+leaf, an interior straight-through vertex of degree two, and a component
+attached through a single vertex and missing the hull. A hull leaf of
+the original graph is allowed at this stage. Adding the missing hull
+sides first produces simple convex cells by \sref{sec:prep}. A hull
+leaf then has its two hull neighbors, and a former bridge can contribute
+on both sides. In particular no subwalk is silently dropped.
+A pocket with one closing chord of arbitrary length has only the weaker
+one-versus-one guarantee and is charged $k-2$, even when $k=3$.
+All remaining positive weights come from ordinary cells of degree at
+least five. The two extra units per missing hull side are already included
+in $W$ in \eqref{eq:budget}. For unbounded degrees the proof of
+\eqref{eq:cut} uses the ratio $k/(k-4)$ tending to one, so it never
+shrinks a macroscopic face to a point. Appendix~\ref{sec:smallsun}
+works out a concrete case where all five pockets are triangles and
+the total budget is sharp even with diametral vertices and mixed rigidity.
+There is also no lower bound here on area per unit of exceptional
+weight. Even a corridor with vanishing scaled width would be detected
+in the disk interior if its sides carried order $R$ weight.
+
+\subsection{Many crossings with no three pairwise crossing strips}
+Every example in this test is consistent with Lemma~\ref{lem:cross}.
+In particular a lower bound of order $n$ on the number of crossings
+would give no contradiction. Appendix~\ref{sec:roundmodels} builds
+round versions of all three patterns, including the chains, with
+vanishing total angular excess. The assertion needed is that a
+positive fraction of the area covered by rhombi in a sequence
+satisfying all the hypotheses of Theorem~\ref{thm:main} is impossible.
+
+\point{The extra implication}
+A positive fraction of rhombi first excludes the large-cell alternative
+of Lemma~\ref{lem:two}, since such a cell leaves area $o(R^2)$.
+The alternative is a disk filled up to area $o(R^2)$, with only $o(R)$
+strip endpoints in each compact interior subdisk. The implications in
+Section~\ref{sec:full} are then as follows.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item A positive angular margin above $\pi/3$ costs positive excess
+area per crossing. If two phases meet at a position in the interior
+support, the cone test forces a positive multiple of $R^2$ crossings
+with such a margin. This gives a single phase at each position.
+Green's identity \eqref{eq:stokes} then makes it constant throughout
+the disk. These arguments allow the finite angles to vary with size.
+\item The three possible limiting lines have to supply the signed
+endpoint equations \eqref{eq:system}. The first equation records the
+vector tangent to the circle. The second records the zero signed
+imbalance proved by saturation. The unique solution has positive
+net starts on both sides of each $t=\omega_i$ arbitrarily close to
+it, even though $F_i(\omega_i)$ itself can vanish.
+\item The occupation inequality \eqref{eq:occupation} allows splitting
+limiting paths at all intermediate boundary touches. For almost every
+arc the two endpoints have equal values of the primitive of $F_i$.
+This follows from nonalternation within one family and absence of
+endpoint atoms, with no assumption of a unique matching of all strips.
+The primitive is strictly increasing as a function of $x\cdot u_i$,
+so the paired points are mirror images on the circle. A start at
+$\omega_i+s$ has its other end at $\omega_i+\pi-s$.
+\item Select one such individual arc per family. Their six endpoints
+can be chosen close to the six equally spaced angles so that every
+two of the three pairs alternate. The simultaneous approximation
+argument of Lemma~\ref{lem:pairing} now forces \emph{three actual
+strips in the same finite configuration} to cross pairwise. The strict
+projective angle bound at that finite stage makes this impossible.
+\end{enumerate}
+
+\point{Two directions}
+A rectangle of $A$ by $B$ rhombi has crossing graph $K_{A,B}$
+and $AB$ crossings. If there are just two long-strip directions
+in the limiting disk, the third signed endpoint measure would vanish,
+contrary to the unique solution above. If only a subregion of positive
+area is such a grid, the whole-disk argument still applies because
+of the dichotomy in Lemma~\ref{lem:two}.
+
+\point{Five sectors}
+In the example of \cite{sun}, use unit vectors $w_0,\ldots,w_4$
+with angles $i(\pi/3+\epsilon)$ for $i=0,\ldots,4$. For each successive
+pair, cyclically, take the $s$ by $s$ array of rhombi generated by the
+two vectors from the origin. There are $5s^2$ rhombi, $10s$ outer
+unit segments, $5s^2+5s+1$ sites and $10s^2+5s$ contact edges.
+The crossing graph is a blow-up of a $5$-cycle with $s$ strips in
+each class. The angular excesses above $\pi/3$ in the acute angles are
+$\epsilon$ on four sectors and $4\epsilon$ on the fifth for small
+$\epsilon$. Their sum is $8s^2\epsilon$, tending to zero for
+$\epsilon=s^{-3}$. An argument based on a fixed positive area
+excess would fail here.
+
+For the example by itself every extreme point is among the endpoints
+of the ten straight outer segments. Thus $h\le10$ whereas the mixed
+rank bound would require $h\ge 2v-2-e=5s$. Pinning all $10s$ boundary
+sites as external constraints is different from rigidity supplied by
+actual diameters. There is also a direct diameter check. The two outer
+corners $s(w_0+w_1)$ and $s(w_3+w_4)$ have squared distance
+$(12+o(1))s^2$ as $\epsilon\to0$, while \eqref{eq:lattice} bounds
+the squared minimum at this population by $(10\sqrt3/\pi+o(1))s^2$.
+For a proposed embedding in a larger example neither check by itself
+suffices. The three limiting projective classes could merge the original
+classes as $\{0,3\},\{1,4\},\{2\}$. Crossings between each pair of
+merged classes would still allow a triangle-free crossing graph.
+Step 4 above requires the \emph{same three representatives} for the
+three crossings. A blow-up of $C_5$ cannot provide them.
+
+\point{A chain of three lines}
+For line angles $0,\pi/3+\epsilon,2\pi/3+2\epsilon$ with small
+positive $\epsilon$, the first and last have projective distance
+$\pi/3-2\epsilon$. Those two families cannot cross. For fixed
+$\epsilon$ a positive fraction of crossings of the other two types
+would already violate \eqref{eq:area}. Even when $\epsilon\downarrow0$,
+the prescribed endpoint pairs of the three limiting families force
+a crossing between the first and last in the finite model, which is
+impossible. This contradiction takes place before replacing a strict
+finite crossing angle by a limiting angle of $\pi/3$.
+
+\subsection{The mobile interior and Target A}
+\point{What survives for an arbitrary initial minimizer}
+For all sufficiently large bad sizes the chosen representatives can
+be found arbitrarily close to \emph{any} labelled triangle-free
+minimizer $X$ at that size, by minimizing the row count in successively
+smaller open balls about $X$. Indeed Appendix~\ref{sec:rigidity}
+only uses local minimality of the row count, with no uniform lower
+bound on the radius of its neighborhood. If there were failures of
+Theorem~\ref{thm:one} for such local choices at unbounded sizes,
+choosing one per size would give the same contradiction.
+
+For fixed $X$ take a convergent sequence of these representatives
+and pass to a subsequence with fixed polygon labels, cyclic order and
+diameter pairs. Each of the $q$ labelled polygon vertices stays
+exposed in the limit because it still belongs to a diameter. The
+sides stay unit, all other sites stay in the closed polygon, and none
+can lie on an open unit side by separation. Thus even $X$ has this
+unit-sided convex hull. Extra contacts involving interior sites
+can reappear in the limit. The exclusion of an extensive rhombus
+network in the proof concerns the locally minimized active graph.
+It does not count the possibly additional unit pairs of $X$.
+
+\point{What the two constructions require}
+The structural conclusion leaves $n-q$ free points in the chosen
+representative, with $q=O(\sqrt n)$. All their inequalities have
+positive slack for each fixed $n$. There is no asserted lower bound
+independent of $n$ on that slack. In particular the minimum of the
+free-to-free distances can approach one arbitrarily closely as far
+as the proof is concerned. The source-capacity difficulty in
+Target A of \cite{targeta} remains relevant.
+
+The two replacements have different hypotheses and outcomes.
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item In Lemma~\ref{lem:repack} there are \emph{two disjoint}
+boundary cycles. The removable layer has at least one row on every
+regular interval. A pair of opposite arcs supplies the extra height of
+Lemma~\ref{lem:spare}. The whole closed inner cell stays fixed. Its
+positive distance below the new radial upper bound comes from the
+layer, irrespective of the mutual slack of sites inside it.
+\item In Theorem~\ref{thm:density} only the outer polygon remains.
+The interior stays fixed again. Unit hull sides imply geometric depth
+at least $a$ for every interior point. The replacement row starts
+at height greater than $1-a$ \emph{outside} a supporting line. This
+construction allows a strictly positive increase in diameter, bounded
+by $b_++o(1)$ with $b_+<1/\pi$. It proves an assertion about other
+sizes and does not improve the original packing at its own size.
+\end{itemize}
+If the two cycles in the first argument coincide, the thickness is
+zero and there is no allowed positive number of rows. Invoking the
+surplus lemma then would be a specific error. The proof ends with
+this case unresolved and makes no inference of global compressibility
+from strict local freedom.
+
+\appendix
+\section{Proof of the finite reduction}\label{sec:rigidity}
+The stress and transfer argument follows the line of inquiry
+in~\cite{das,project,rigidity}. We give the details including the
+treatment of zero weights.
+
+\point{Why this step is needed}
+An active edge can have zero multiplier in a stress. It would be
+invalid to delete such an edge and count the faces of the resulting
+graph without further argument. We first prove a matrix inequality
+for \emph{each} individual stress on its own support. The inequality
+then allows us to realize weak first-order motions with the exact
+distance inequalities. Minimality of the number of active rows will
+yield a stress positive on every row of the original active graph.
+
+\point{A linear alternative}
+For a real matrix $A$, the system $Az\ge b$ is consistent exactly when
+$\lambda^\tr b\le0$ for every $\lambda\ge0$ with $\lambda^\tr A=0$.
+Indeed, consistency says $b$ belongs to the cone generated by the
+columns of $A$, their negatives and the negative coordinate vectors.
+Any finite nonnegative combination reduces to one using independent
+generators. If there is a dependence among the used generators,
+give it a positive coefficient somewhere and subtract the largest
+multiple preserving all nonnegative coefficients, eliminating one.
+Thus the cone is a finite union of closed simplicial cones, hence closed.
+Separating $b$ from this convex cone when necessary gives exactly the
+stated obstruction. We use this form of Farkas' lemma throughout.
+
+\subsection{Signed equilibrium and a planar network}
+Write $p_i$ for the positions and express the active constraints on
+a displacement $y$ at fixed diameter as
+\[
+ Ay+Q(y)\ge0,\qquad
+ (Ay)_{ij}=2\sigma_{ij}(p_i-p_j)\cdot(y_i-y_j),\quad
+ Q(y)_{ij}=\sigma_{ij}|y_i-y_j|^2 ,
+\]
+where $\sigma=1$ for contacts and $-1$ for diameters. A stress is a
+nonzero vector $\lambda\ge0$ with $\lambda^\tr A=0$. One exists by
+the linear alternative with $b=\one$, since $Ay>0$ would give an
+improvement for small positive multiples of $y$. Both signs occur
+in the positive support, by testing against $p$.
+Here a mixed bar flex is a velocity $u$ with $Au=0$, and
+infinitesimal rigidity means that all such velocities on the vertices
+in question are of the form $u_i=c+\omega Jp_i$.
+Consider any such stress. Write
+$c_{ij}$ and $\beta_{ij}$ for the contact and diameter weights.
+The equilibrium equations are
+\[
+ \sum_j c_{ij}(p_i-p_j)=\sum_j\beta_{ij}(p_i-p_j).
+\]
+Call the endpoints of positive diameters terminals. Each terminal is
+a unique extreme point in the direction of its diameter from the
+other endpoint. It is incident with a positive contact, by projecting
+the equation on a strictly supporting normal. Any other vertex on
+the positive support is a weighted average of contact neighbors.
+By the maximum principle, each positive contact component has
+terminals and is contained in their convex hull. Indeed in a generic
+linear projection there is a unique maximizer on a component. It
+cannot be a strict positive weighted average of different neighbors.
+The same bound for all projections follows by continuity.
+
+Choose generic horizontal coordinates and orient the $m$ positive
+diameters with positive horizontal component. Write them as head minus
+tail, $p_{a_i}-p_{b_i}=d_i(1,t_i)$, in increasing order of slope.
+The slopes are distinct by uniqueness of the supporting endpoints.
+For a diameter $p_a-p_b=D_n u$ and any site $p_j$,
+$u\cdot(p_j-p_b)\le |p_j-p_b|\le D_n$ with equality throughout
+only at $p_a$. The analogous statement holds at $p_b$.
+As a normal turns once, the terminal word
+\[
+ a_1,\ldots,a_m,b_1,\ldots,b_m
+\]
+occurs in cyclic hull order with possible repeated consecutive entries,
+including across the cut. In fact the supporting directions of each
+vertex form a single circular interval, traversed in boundary order.
+The directions of the displayed heads, followed by their negatives,
+occur in exactly that order over one full turn. Thus any two diameter
+chords cross or share an endpoint. The number of terminals is at least
+$m$, since each
+transition between consecutive directed diameters, including that
+from the last to the reversed first, changes at least one endpoint.
+
+The graph of positive contacts is connected after unused vertices
+are omitted. Indeed its components give a noncrossing partition of the
+terminals by planarity. To spell this out, two connected disjoint
+subgraphs cannot join alternating terminal pairs in the convex hull.
+Paths joining the respective pairs would intersect, by joining their
+ends to a slightly enlarged convex boundary and using planar separation.
+These extensions may be made along the rays from an interior point,
+outside the original hull apart from the endpoints. Unit contacts are
+planar by the elementary crossing argument in \sref{sec:prep}.
+If there are at least two parts, one part is a proper consecutive block.
+Cut the circular order anywhere and choose a part with shortest span
+from its first to its last terminal. Any other part meeting an internal
+gap of this part would lie in that gap by noncrossing and have shorter
+span. Thus there is no such gap. Strictly separate the block from the other terminals
+by a line. Some positive diameter must leave the block, since otherwise
+two diameters in disjoint blocks would not meet. Summing equilibrium
+over the component cancels all positive contacts and internal diameters.
+Every outgoing diameter term has the same strict sign on the separating
+normal, an impossibility.
+
+On this support let $L$ be the positive contact Laplacian, $U$ the matrix
+with columns $\ve_{a_i}-\ve_{b_i}$ in the vertex coordinate space
+(here the $\ve_j$ are standard basis vectors), and
+$B_d=\operatorname{diag}(\beta_i)$ the positive diameter weights. Put
+\[
+ \Omega=L-U B_d U^\tr,\qquad K_0=U^\tr L^+ U ,
+\]
+where $L^+$ is the inverse on the zero-sum subspace extended by zero on
+constants. Equilibrium says that $\Omega$ annihilates the two position
+coordinates.
+
+\begin{lemma}\label{lem:robin}
+The matrix $K_0=(k_{ij})$ satisfies
+$k_{ik}\le \min(k_{ij},k_{jk})$ whenever $i<j<k$.
+\end{lemma}
+\begin{proof}
+Use the spanning two-forest expansion
+\begin{equation}\label{eq:forest}
+ K_0=\sum_T w_T z_T z_T^\tr,\qquad
+ z_T=U^\tr \one_{S_T},\qquad w_T>0 ,
+\end{equation}
+where $T$ ranges over spanning forests of two trees of positive contacts,
+and $S_T$ is the vertex set of either tree. To see it, ground one vertex
+and expand the determinant of the grounded contact Laplacian plus
+$sww^\tr$ where $w$ is a zero-sum demand with its grounded entry deleted.
+Cauchy--Binet on the weighted incidence columns augmented by $\sqrt s\,w$
+gives the spanning-tree sum in degree zero. In degree one the incidence
+columns must be a two-forest. The absolute determinant with last column
+$w$ and unweighted forest incidence columns is the absolute sum of
+demands on the tree avoiding the grounded vertex, by leaf elimination.
+In more detail, a cycle makes the incidence columns dependent, and
+an acyclic selection of $v'-2$ edges on the $v'$ supported vertices
+has exactly two components. Adding the rows in the component avoiding
+ground to one of those rows makes all incidence entries in that row
+zero. Expanding along the row leaves two grounded tree determinants,
+each of absolute value one by repeatedly deleting leaves. Thus the
+coefficient linear in $s$ is the sum over $T$ of the product of the
+forest conductances times the squared demand sum on $S_T$. Divide by
+the spanning-tree sum and use
+$\det(H+sww^\tr)=\det H(1+s w^\tr H^{-1}w)$ for the grounded
+Laplacian $H$. Grounded and zero-mean potential solutions differ by
+a constant, invisible to a zero-sum demand. The resulting quotient
+therefore computes the energy $w^\tr L^+w$ in full coordinates.
+Taking demands $U x$ proves \eqref{eq:forest}, with $w_T$ the product
+of the forest conductances divided by the spanning-tree sum.
+
+The terminals in either tree form a cyclic interval, possibly empty,
+since the trees are disjoint and planar. The membership bits of the
+terminal word thus change at most twice cyclically. If $(z_T)_i=1$,
+then from $a_i$ to $b_i$ the bits are nonincreasing, and along the
+other half they are nondecreasing. Hence $(z_T)_j\ge(z_T)_k$ for
+$i<j<k$, as the head bits decrease weakly while the tail bits increase
+weakly. Changing tree handles $-1$, and zero makes the comparison an
+equality. This proves $(z_T)_i(z_T)_k\le(z_T)_i(z_T)_j$.
+Reading the two halves in reverse order gives
+$(z_T)_i(z_T)_k\le(z_T)_j(z_T)_k$. Each term satisfies the assertion.
+\end{proof}
+
+\subsection{Positivity and the kernel}
+\begin{lemma}\label{lem:psd}
+Every such $\Omega$ is positive semidefinite. On the positive support
+either $K_0=B_d^{-1}$ or
+$\ker\Omega=\Span\{\one,p_x,p_y\}$ with dimension three.
+\end{lemma}
+\begin{proof}
+Set $\gamma_i=\beta_i d_i>0$, $\Gamma_d=\operatorname{diag}(\gamma_i)$
+and $N=\Gamma_d(B_d^{-1}-K_0)\Gamma_d$. Equilibrium on the two
+position coordinates gives $N\one=Nt=0$. Indeed
+$U^\tr p_x=d$ and $Lp_x=U B_d d$. Thus
+$K_0 B_d d=d$ after applying $U^\tr L^+$, which yields $N\one=0$.
+For $p_y$ the corresponding vector is $(d_i t_i)_i$, giving $Nt=0$.
+Define
+\[
+ (Tf)_i=\sum_{j\ne i}\gamma_j k_{ij}(f_i-f_j).
+\]
+Then $N=\Gamma_d T$. If $\Delta f$ denotes consecutive differences, the
+matrix $H$ defined by $\Delta T=H\Delta$ has nonpositive off-diagonals.
+Indeed test on a step from zero to one just after index $j$. At a gap
+$i<j$ the difference equals
+$-\sum_{\ell>j}\gamma_\ell(k_{i+1,\ell}-k_{i,\ell})\le0$;
+at $i>j$ it equals
+$\sum_{\ell\le j}\gamma_\ell(k_{i+1,\ell}-k_{i,\ell})\le0$.
+Now $H\Delta t=0$ with $\Delta t$ strictly positive. Diagonal similarity
+by these differences gives a matrix with zero row sums and nonpositive
+off-diagonals. Its eigenvalues have nonnegative real parts by diagonal
+dominance. These are the eigenvalues of $T$ modulo constants, and $T$
+is self-adjoint in the $\gamma$-weighted inner product. Explicitly,
+$\ker\Delta$ consists of constants, $\Delta$ is onto and $T\one=0$,
+so $H$ represents the induced linear map. Diagonal dominance here
+means that, on an eigenvector at a coordinate of maximum modulus, the
+eigenvalue lies in a disk centered at a nonnegative diagonal entry
+with that entry as radius. Hence the eigenvalues of $T$ are real
+and nonnegative and $f^\tr N f=\langle f,Tf\rangle_\gamma\ge0$.
+For $m=1$ the same conclusion follows from
+$N\one=0$.
+
+If $\ker T$ has dimension greater than two, it contains a nonconstant
+nondecreasing vector $f$ with a proper constant interval of length at
+least two. Indeed start with $t$ and add a multiple of a kernel vector
+independent of $t,\one$ until one, but not all, consecutive differences
+vanish. Let $I=[l,r]$ be a maximal such plateau. Subtracting $(Tf)_l$
+from $(Tf)_r$ and using Lemma~\ref{lem:robin}, all terms from outside
+$I$ have the same sign. For $j<l$ the factor $k_{rj}-k_{lj}\le0$
+multiplies $f_l-f_j>0$, and for $j>r$ both signs reverse. Each such
+difference of matrix entries must vanish. Monotonicity along the
+intermediate indices then gives $k_{ij}=c_j$ independent of $i\in I$
+for each $j\notin I$. All $c_j$ are at most $\alpha=k_{lr}$, and all
+entries within $I$ off the diagonal are at least $\alpha$. Put
+$S=\sum_{j\notin I}\gamma_j c_j$. Testing $N$ on $\one_I$ gives
+$S\ge0$, hence $\alpha\ge0$. Here we use the identity
+\[
+       f^\tr N f=\sum_{i<j}\gamma_i\gamma_j k_{ij}(f_i-f_j)^2,
+\]
+which follows by expanding $N=\Gamma_d T$.
+On $I$ test $Tt=0$ against $t$ minus its weighted mean there. This gives
+\[
+ 0=\sum_{\substack{i<j\\i,j\in I}}\gamma_i\gamma_j k_{ij}(t_i-t_j)^2+
+        S\sum_{i\in I}\gamma_i(t_i-\bar t_I)^2 .
+\]
+Both terms are nonnegative. Strict increase forces all internal
+off-diagonal entries and $S$ to vanish. Thus $\alpha=0$ and all
+$c_j=0$. Entries between the parts strictly left and strictly right of
+$I$ are nonpositive, and by testing $N$ on the indicator of the left
+part they vanish. Within either remaining part the off-diagonals are
+nonnegative by comparison with $I$. Testing on $t$ shows that they
+too vanish. Thus $N=0$. For $m\le2$ the equations on $\one,t$ already
+give $N=0$.
+
+On the zero-sum space let $Y=L^{-1/2}UB_d^{1/2}$. The matrix
+$N$ is congruent to $I-Y^\tr Y$, whereas $\Omega$ on that space is
+congruent to $I-YY^\tr$. They have the same numbers of zero and negative
+eigenvalues by singular values. Restoring constants proves the claim.
+In the non-diagonal case at least three distinct diameter directions
+occur, so the position coordinates and the constant are independent.
+\end{proof}
+
+\subsection{Why weak rows can be removed}
+The positive semidefiniteness just proved holds with zero rows restored
+on every omitted vertex. It implies that every velocity $u$ with
+$Au\ge0$ has a feasible realization $y(s)=su+O(s^2)$ as $s\downarrow0$.
+For every displacement $x$ the system
+\[
+ Az\ge -Q(x)
+\]
+is consistent by Farkas' lemma, since for every nonnegative left
+dependence $\lambda$ we have
+$\lambda^\tr Q(x)=x_1^\tr\Omega x_1+x_2^\tr\Omega x_2\ge0$.
+For any consistent right side $b$, let $P(b)$ be the unique point of
+least norm satisfying $Az\ge b$. This point is a nonnegative combination
+of the tight row normals. Otherwise separation from their cone gives
+a direction increasing the tight rows weakly and having negative inner
+product with $P(b)$, contradicting minimality by a small displacement.
+Conversely a feasible point with this representation is closest, since
+its inner product with every feasible displacement from it is nonnegative.
+
+Choose independent tight rows with indices $I$ representing the point,
+deleting dependencies as before. Then
+\[
+  P(b)=A_I^\tr(A_I A_I^\tr)^{-1}b_I.
+\]
+The empty subset gives zero. For a fixed $I$ validity of this formula
+is certified by nonnegativity of the coefficients and feasibility of
+the displayed vector, a closed convex cone of right sides. These finitely
+many cones cover the convex set of consistent $b$. Along a line segment
+in that set each cone cuts out an interval, and successive subintervals
+carry one of finitely many linear maps. Their formulas agree on overlaps
+by uniqueness. Hence $P$ is Lipschitz with constant bounded by the
+largest of their operator norms. In particular $\|P(b)\|\le C\|b\|$.
+
+The map $x\mapsto su+P(-Q(x))$ sends a closed ball of radius
+$C' s^2$ about $su$ into itself for suitable fixed $C'$ and all small
+$s>0$, by the quadratic bound on $Q$. On that ball it has Lipschitz
+constant $O(s)$, since each difference of quadratic forms is bounded
+by a constant times $(|x|+|x'|)|x-x'|$. Iteration therefore converges,
+by a geometric series, to a fixed point $y=su+O(s^2)$. It satisfies
+\[
+       Ay+Q(y)=sAu+A P(-Q(y))+Q(y)\ge0.
+\]
+Inactive constraints stay strict. For our minimal choice of active rows every original active
+row must remain equal, since the nearby feasible set is triangle-free
+and an improvement is impossible. This also works if the row count
+was minimized just in an open neighborhood. It follows that $Au\ge0$
+implies $Au=0$. By the theorem of alternatives there is now a stress
+positive on every active row. For each row separately apply Farkas'
+lemma to the impossible system with that row at least one and all others
+nonnegative. The resulting dependence has a strictly positive coefficient
+in the specified row. Sum these dependences over the rows.
+
+\subsection{Rigidity and counts}
+Use the all-positive stress on the core. Every mixed bar flex $u$
+extended by zero on free points has the realization above with all active
+lengths unchanged. Pairing the exact constraints with the stress gives
+$\lambda^\tr Q(y(s))=0$. Divide by $s^2$ and pass to the limit. Both
+scalar coordinates of $u$ therefore belong to $\ker\Omega$.
+
+We rule out the case $K_0=B_d^{-1}$ for large $D_n$.
+In this case the map $u\mapsto U^\tr u$ on scalar kernel vectors is
+injective modulo constants, by the formula for $\Omega$. For vector
+flexes each diameter difference is perpendicular to its own diameter,
+so the flex space on the core has dimension at most $h+2$.
+On the other hand, the nonzero stress makes this dimension at least
+$2v-e-h+1$. To justify the edge count at this point, use only the
+connected plane contact graph, before any convex completion. Every
+bounded face walk has length at least four because it must enclose
+a cycle and the graph is simple and triangle-free. If $b$ is the length
+of its outer walk with edge multiplicities, then
+$2e\ge b+4(e-v+1)$. The outer walk visits two diameter endpoints,
+as these are exposed vertices, so $b\ge2D_n$. Thus
+$e\le2v-2-b/2\le2v-2-D_n$.
+Thus $2h\ge D_n+1$, in particular $h\ge7$ for large $D_n$.
+
+In \eqref{eq:forest} all off-diagonal entries of $K_0$ now vanish.
+Comparing columns $i,i+1$ in any row $r\notin\{i,i+1\}$ shows, by
+the termwise order of Lemma~\ref{lem:robin}, that for every two-forest
+\[
+ z_i\ne z_{i+1}\ \Longrightarrow\ \supp z\subseteq\{i,i+1\}.
+\]
+A nonconstant vector therefore has support in a single adjacent pair.
+A support of exactly two elements is impossible. At a neighboring gap
+between this pair and its complement, the same implication would exclude
+the other member of the pair. A nonzero constant vector is impossible as
+well, since it contributes strictly positively to the $(1,h)$ entry
+while every nonconstant vector now contributes zero. Thus every split
+separating terminals has at most one diameter with its ends on different
+sides. If both sides had internal diameters, those two diameters would
+fail to meet because the terminal sets are disjoint cyclic intervals.
+At least one crossing diameter is therefore required whenever both
+sides have terminals. The side with no internal diameter can have
+only one terminal, since all its terminals must use that unique crossing
+diameter. In particular deleting an edge from any spanning tree either
+separates no terminals or cuts off a single one. The minimal subtree
+joining all $q$ terminals consequently has a vertex of degree at least
+$q-1$. For example take a vertex with at most $q/2$ terminals in each
+branch, obtained by moving into a branch with more than half until none
+exists. Each of its branches has at most one terminal. But $q\ge h\ge7$,
+while every contact degree is at most five by the strict $\pi/3$
+separation. This is a contradiction.
+
+By Lemma~\ref{lem:psd}, every mixed flex on the core is now affine.
+The symmetric part of its linear term has quadratic form vanishing on
+at least three different projective diameter directions. It is zero,
+so these flexes are just the Euclidean infinitesimal motions. This gives
+rank $2v-3$, and the stress dependence gives \eqref{eq:rank}. The
+terminal characterization of the hull follows from equilibrium and
+the maximum principle. At a nonterminal the weighted average of
+neighbors is strict in two dimensions, since collinear contact
+neighbors would permit a one-vertex perpendicular bar flex. This proves
+Proposition~\ref{prop:finite}.
+
+\clearpage
+\section{A small sun with exact budget equality}\label{sec:smallsun}
+\point{A tree with three hull leaves}
+Take the origin and three unit vectors $120^\circ$ apart. The unit
+graph is a three-edge star. It has three degree-one hull vertices,
+no bounded face and an outside walk of length six. The three
+diameters have length $\sqrt3$. Here $v=4$, $e=q=h=t=3$, and adding
+the three missing hull sides makes three triangular pockets. Every
+spoke now occurs in two pockets. The signed sum of each pocket has
+absolute value one at every generic cut, exactly its weight. Thus
+$W=3=4v-2e-q-4$ and $b=q+3=6$. Applying the ordinary
+$k-4$ charge to the three pockets, or counting each original bridge
+only once, would fail on this example. The star loses to a unit square
+of diameter $\sqrt2$.
+
+\point{A five-sector sun with actual diameter constraints}
+We use the eleven-site example and the
+comparison packing in the second part of Proposition 10.10 of~\cite{sun}.
+The calculation below also checks the rank with the actual diameter
+bars, without fixing external pins.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=1.04, line join=round, line cap=round, font=\small]
+\begin{scope}[shift={(-2.9,0)}]
+ \coordinate (o) at (0,0);
+ \foreach \i in {0,...,4}{
+  \coordinate (u\i) at ({18+72*\i}:1);
+  \coordinate (c\i) at ({54+72*\i}:1.61803398875);
+ }
+ \foreach \i/\j in {0/1,1/2,2/3,3/4,4/0}{
+  \fill[fire!14] (c\i)--(u\j)--(c\j)--cycle;
+  \draw[fire,dashed] (c\i)--(c\j);
+  \draw[ink,thick,fill=accent!9] (o)--(u\i)--(c\i)--(u\j)--cycle;
+ }
+ \foreach \i in {0,...,4}{
+  \fill[ink] (u\i) circle (1.85pt);
+  \fill[fire] (c\i) circle (2.35pt);
+ }
+ \fill[ink] (o) circle (1.9pt);
+ \node[ink] at (0,-2.08){$11$ sites, diameter $\sqrt{5+2\sqrt5}$};
+\end{scope}
+\begin{scope}[shift={(2.9,-1.299)}]
+ \foreach \x/\y in {-1/0,0/0,1/0,-1.5/1,-.5/1,.5/1,1.5/1,-1/2,0/2,1/2,-.5/3,.5/3}{
+  \foreach \xx/\yy in {-1/0,0/0,1/0,-1.5/1,-.5/1,.5/1,1.5/1,-1/2,0/2,1/2,-.5/3,.5/3}{
+     \pgfmathtruncatemacro{\adj}{abs((\xx-\x)^2+0.75*(\yy-\y)^2-1)<0.01}
+     \ifnum\adj=1 \draw[accent!60] (\x,{\y*.8660254})--(\xx,{\yy*.8660254}); \fi
+  }
+ }
+ \foreach \x/\y in {-1/0,0/0,1/0,-1.5/1,-.5/1,.5/1,1.5/1,-1/2,0/2,1/2,-.5/3,.5/3}{
+  \fill[ink] (\x,{\y*.8660254}) circle (2pt);
+ }
+ \node[ink] at (0,-.781){$12$ sites, diameter $3$};
+\end{scope}
+\end{tikzpicture}
+\caption{The five dashed hull chords close five pockets. The comparison
+on the right can lose any one site and still improve the diameter.}
+\end{figure}
+
+Let $w_i=\ve(2\pi i/5)$, $z_i=w_i+w_{i+1}$, with indices modulo five.
+Take the origin and these ten points. The $z_i$ have radius
+$\varphi=2\cos(\pi/5)=(1+\sqrt5)/2$ and their regular pentagon has
+inradius $\varphi^2/2>1$. It strictly contains all the $w_i$.
+Points of either pentagon separately have separation greater than one.
+The two nearest $w$'s in angle to $z_i$ are $w_i,w_{i+1}$, at distance
+one. Every other $w$ is strictly farther by the cosine law. Thus the
+contacts are the five spokes and the ten outer unit segments. The only
+diameters are the five diagonals of the outer pentagon, of squared
+length $4\varphi^2\sin^2(2\pi/5)=5+2\sqrt5$. We obtain
+\[
+    v=11,\quad e=15,\quad q=h=t=5,\quad e+h=2v-2.
+\]
+Before completion, the outside walk has ten segments, including the
+five inward corners at the $w_i$. Completion gives five unit rhombi
+and five triangular pockets, each pocket costing $3-2=1$. Thus
+\[
+ W=5=4v-2e-q-4=2h-q=q,\qquad
+ b=q+5=10.
+\]
+The five strips have five crossed-edge directions.
+Each crosses precisely its two cyclic
+neighbors, yielding $C_5$. The raw face sum and its full budget both
+allow this example.
+
+\point{Stress}
+Put weight one on each contact from a $w$ to a $z$, weight
+$2\cos(2\pi/5)$ on each spoke, and diameter weight
+$1/(2-2\cos(4\pi/5))$ on each diagonal. At $w_i$ the two
+outer contact vectors sum to $-w_{i-1}-w_{i+1}$, exactly cancelling
+the weighted spoke. At $z_i$ the contact vectors sum to $z_i$ and
+the weighted diameter vectors also sum to $z_i$. At the center the
+spokes balance. All weights are strictly positive.
+
+\point{Mixed rigidity}
+Remove a translation so that the center has velocity zero. The
+velocity at $w_i$ must be $t_i Jw_i$. The two nonparallel contacts
+at $z_i$ then force its velocity to be
+$t_iJw_i+t_{i+1}Jw_{i+1}$. The diameter $z_i-z_{i+2}$ has argument
+$2\pi i/5+\pi/10$. Taking its dot product with the velocity difference
+gives, after dividing by its length,
+\[
+ \sin(\pi/10)(t_i-t_{i+3})
+       -\sin(3\pi/10)(t_{i+1}-t_{i+2})=0 .
+\]
+Write $T$ for the cyclic shift $t_i\mapsto t_{i+1}$. Since
+$\sin(3\pi/10)/\sin(\pi/10)=\varphi^2=1+\varphi$, the system is
+$(1-T)(1-\varphi T+T^2)t=0$. The second factor is invertible, because
+its roots $\exp(\pm i\pi/5)$ are not fifth roots of unity and $T^5=1$.
+Thus the $t_i$ are constant, so only rotation remains after fixing the
+center. This gives the full mixed rank $19$.
+
+\point{Global comparison}
+At heights $0,a,2a,3a$ use centered horizontal rows of respectively
+$3,4,3,2$ sites at spacing one. Consecutive rows are offset by half a
+unit, giving unit separation. For row-index differences $0,1,2,3$ the
+largest possible horizontal differences are respectively $3,5/2,2,3/2$.
+Adding the squared vertical differences gives the four bounds
+$9,7,7,9$ on squared distances. The diameter is three. Therefore
+$D_{11}\le3<\sqrt{5+2\sqrt5}$. This example satisfies even the finite
+stress, rank and hull conclusions, and still loses to a global
+competitor. No finite contradiction from those conditions alone is
+claimed.
+
+\clearpage
+\section{Three round disks that pass the local tests}\label{sec:roundmodels}
+A further check removes two easy ways to dismiss the examples in
+Section~\ref{sec:audit}. In all three families below the normalized
+hull converges to a Euclidean disk and the total angular excess of the
+rhombi tends to zero. Yet the contact graphs cannot be the
+active graphs of the representatives in Proposition~\ref{prop:finite}.
+
+\point{One construction}
+Use a disk of radius $r$ about zero, with $r\to\infty$, and put
+$\epsilon=r^{-3}$ and $\theta=\pi/3+\epsilon$. In each of the following
+lists take the unit rays at the indicated angles in circular order.
+\[
+\begin{array}{ll}
+ \text{Two lines} & 0,\ \theta,\ \pi,\ \pi+\theta,\\
+ \text{Five sectors} & 0,\ \theta,\ 2\theta,\ 3\theta,\ 4\theta,\\
+ \text{Three lines} & 0,\ \theta,\ 2\theta,\ \pi+\theta .
+\end{array}
+\]
+For every adjacent pair $u,v$ of unit ray vectors, including the
+last and first, take all $iu+jv$ with $i,j$ nonnegative integers
+and $|iu+jv|\le r$. Keep a single copy on each seam. In the first
+case this is just a two-generator lattice cut by a disk. The second
+is the circular truncation of the sector construction of~\cite{sun}.
+The third joins two different lattices along the common line at
+angle $\theta$.
+
+\newcommand{\drawfan}[1]{%
+ \draw[ink!40,dashed,line width=.4pt] (0,0) circle (4.7);
+ \foreach \da/\db in {#1}{
+  \pgfmathsetmacro{\ax}{cos(\da)}
+  \pgfmathsetmacro{\ay}{sin(\da)}
+  \pgfmathsetmacro{\bx}{cos(\db)}
+  \pgfmathsetmacro{\byy}{sin(\db)}
+  \foreach \i in {0,...,5} \foreach \j in {0,...,5}{
+   \pgfmathsetmacro{\pxx}{\i*\ax+\j*\bx}
+   \pgfmathsetmacro{\pyy}{\i*\ay+\j*\byy}
+   \pgfmathsetmacro{\rsq}{\pxx*\pxx+\pyy*\pyy}
+   \ifdim\rsq pt<22.09pt
+    \pgfmathsetmacro{\ura}{(\pxx+\ax)^2+(\pyy+\ay)^2}
+    \pgfmathsetmacro{\urb}{(\pxx+\bx)^2+(\pyy+\byy)^2}
+    \ifdim\ura pt<22.09pt
+      \draw[accent!85,line width=.47pt] (\pxx,\pyy)--++(\ax,\ay);
+    \fi
+    \ifdim\urb pt<22.09pt
+      \draw[accent!85,line width=.47pt] (\pxx,\pyy)--++(\bx,\byy);
+    \fi
+    \fill[ink] (\pxx,\pyy) circle (1.05pt);
+   \fi
+  }
+ }
+}
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=.386,font=\small]
+ \begin{scope}[shift={(-11,0)}]
+  \drawfan{0/61,61/180,180/241,241/360}
+  \node[ink] at (0,-5.8){Two lines};
+ \end{scope}
+ \begin{scope}
+  \drawfan{0/61,61/122,122/183,183/244,244/360}
+  \node[ink] at (0,-5.8){Five sectors};
+ \end{scope}
+ \begin{scope}[shift={(11,0)}]
+  \drawfan{0/61,61/122,122/241,241/360}
+  \node[ink] at (0,-5.8){Three lines};
+ \end{scope}
+\end{tikzpicture}
+\caption{Illustrations at $r=4.7$, $\theta=61^\circ$.
+Every drawn segment joins two retained sites at distance one.
+The asymptotic examples let the angle depend on $r$.}
+\end{figure}
+
+\point{Separation and contacts}
+Each sector angle $\gamma$ is strictly between $\pi/3$ and $2\pi/3$
+for large $r$. Within its lattice, a difference with both integer
+coefficients $i,j$ nonzero has squared length strictly greater than
+$i^2+j^2-|ij|\ge1$. Differences on a generator line have length at
+least one unless zero. For two adjacent sectors, points off their
+shared ray on opposite sides have distances at least $a$ each from
+the seam line. A point on the ray is also a site in the other
+lattice. For nonadjacent sectors, the angular separation of nonzero
+points is greater than $\pi/3$ and both radii are at least one. The
+cosine law shows the distance is greater than one. The origin has
+just the initial ray sites as neighbors. Thus the contacts are exactly
+the grid edges in the sectors and there are no contact triangles.
+
+The graph is connected. For a nonzero site $x=iu+jv$, a generator
+with positive coefficient makes angle at most $\gamma/2<\pi/3$ with
+$x$. Its dot product with $x$ exceeds $1/2$. Subtracting it stays in
+the sector, decreases the squared radius and reduces $i+j$ by one.
+This gives a path to the origin inside the truncated set.
+
+\point{Area, population and crossing type}
+The untruncated sectors tile the plane by unit rhombi. Every point of
+the disk of radius $r-2$ belongs to a retained complete rhombus, since
+the tiles have diameter at most two. Every complete tile is in the
+radius-$r$ disk. Also every bounded face of the restricted graph is
+one of these tiles. Indeed any point of a bounded open face off the
+tile edges lies in a full-plane tile. If a corner of this tile had
+been discarded, one could follow the open tile to that corner outside
+the disk and escape to infinity. A retained complete tile already has
+its full boundary in the graph.
+
+The acute angle of each tile is $\pi/3+\epsilon$ or
+$\pi/3+4\epsilon$. Its area is $a+O(r^{-3})$. If $N_r$ and $T_r$
+are the numbers of sites and tiles, the two disk inclusions give
+\[
+ T_r=\pi r^2/a+O(r),\qquad N_r=T_r+O(r).
+\]
+For the second estimate count vertex incidences with the tiles.
+Away from the outermost width-two annulus and the origin every site
+is on four tiles, including on a radial seam. The exceptional annulus
+has $O(r)$ sites by separation, all with bounded incidence.
+Consequently the total acute-angle excess above $\pi/3$ is $O(1/r)$.
+The diameter $D$ of the set lies between $2r-4$ and $2r$.
+A crossing uses two successive ray directions. In the first and third
+families the crossing graph is bipartite, and in the second it is a
+subgraph of a blow-up of $C_5$. There is no pairwise-crossing triple.
+
+\point{Exactly which extra hypothesis fails}
+For a single sector consider the convex hull of its retained lattice
+sites. Its directed side vectors are distinct, since the edge directions
+of a convex polygon with only extreme vertices turn strictly once
+around the circle. Each side vector is in its lattice. At most
+$(2L+1)^2$ lattice vectors have length at most $L$, by disjoint disks
+of radius $1/2$ about the vectors. At most $2\pi r/L$ edges are longer,
+by the perimeter bound. Taking $L=r^{1/3}$ bounds the number of extreme
+vertices by $O(r^{2/3})$. An extreme vertex of the union must be
+extreme in a sector containing it. There are at most five sectors,
+so the same bound holds for the entire hull.
+
+All sites are in the contact graph. The cyclic diameter word gives
+$h=O(r^{2/3})$, whereas the connected triangle-free plane graph satisfies
+$e\le2N_r-2-D$ by the outside-walk estimate in
+Appendix~\ref{sec:rigidity}. Hence
+\[
+       2N_r-2-e-h\ \ge\ 2r-4-O(r^{2/3}).
+\]
+The deficit is of order $r$, since also
+$e=N_r+T_r-1$ by Euler's formula. Even if these were proposed as
+initial configurations before the choice of representative, their
+diameter count would be too small. Indeed every sufficiently large
+triangle-free minimizer admits a nearby locally minimized representative
+whose active rows are a subset of its own. For the representative the
+rank and outer-walk bounds require $h\ge D_n$. Thus the initial
+minimizer must also have at least $D_n$ diameters, whereas the examples
+have $h=o(D)$. This check concerns the displayed families taken by themselves.
+An attempted completion by other pieces can change the extreme
+vertices and the diameter graph. That is why the proof for general
+configurations still needs Sections~\ref{sec:boundary} and~\ref{sec:full}.
+
+\clearpage
+\section{A second proof using circles in the finite packings}\label{sec:finiteslice}
+This gives a direct alternative to Section~\ref{sec:paths}. It starts
+from the endpoint equations \eqref{eq:system} and their solution in
+Lemma~\ref{lem:primitive}. It works entirely with the actual strips of
+each finite packing. In particular it does not require compactness of
+a family of curves, a limiting pairing of endpoints, or a rule for
+splitting a limiting curve at a boundary touch.
+
+Continue to assume the disk alternative \eqref{eq:full}. Keep the
+coordinates scaled by $R^{-1}$, and keep $x(t)=-J\ve(t)$,
+$u_i=\ve(\omega_i)$, $\omega_i=2\pi i/3$.
+Choose a continuous function $g_i$ on the oriented direction circle
+with values in $[0,1]$, equal to one at $u_i$, and zero at angular
+distance at least $\pi/12$ from $u_i$. No strip contributes in both
+orientations or to two different families because the three unoriented
+lines are $\pi/3$ apart. Within one family no two strips can meet by
+Lemma~\ref{lem:cross}. The signed position measure
+\[
+ \sigma_{i,R}(\dd x)=2\int g_i(u)\,M_R(\dd x,\dd u)
+   \ \longrightarrow\ x_*\big(F_i(t)\,\dd t\big)
+\]
+is just the sum, over oriented strips of positive weight, of the
+start mass minus the end mass, each of size $g_i(u)/R$.
+Here $x_*$ denotes transport of a measure by $t\mapsto x(t)$.
+The limit follows by continuity of $g_i$ and the definition of $\eta_i$.
+
+\point{Choose an inner circle}
+There are radii $\rho_R<1$ tending to one with only $o(R)$ original
+strip endpoints in the closed disk of that radius. In fact, for each
+integer $j\ge2$, Lemma~\ref{lem:two} gives at most $R/j$ endpoints
+in the disk of radius $1-1/(2j)$ beyond a threshold. Take increasing
+thresholds tending to infinity and use the largest eligible $j$ at
+each stage. Choose $\rho_R$ between $1-1/j$ and $1-1/(2j)$ avoiding
+the finitely many radii through any step endpoint, any strip crossing,
+or tangent to any step. Use this same circle for all families.
+
+Cut every oriented strip at the circle, keeping the portions in the
+open disk with their ends restored. Discard any portion with an original
+strip endpoint. At most $o(R)$ such portions are discarded.
+The remaining portions are simple proper arcs, meaning that their two
+ends are on the circle and every other point is strictly inside it.
+All cut points are transverse and distinct. In family $i$ give each
+arc its parent weight $g_i(u)/R$ at the start and the negative of this
+at the end. Record the angles $t$ of the ends using $\rho_R x(t)$
+and write $\sigma'_{i,R}$ for this signed measure on angles.
+
+\point{A uniform bound for all angular intervals}
+For any circular interval $I$, the number of cut points on the corresponding
+arc is at most
+\[
+                C(R|I|+1).
+\]
+Indeed cover that arc by $O(R|I|+1)$ disks of radius $1/R$. Each meets
+only a bounded number of rhombi, since any rhombus it meets lies inside
+the concentric disk of radius $3/R$, has area at least $a/R^2$, and the
+rhombi have disjoint interiors. Each rhombus contains two steps, each
+meeting the circle at most twice. In particular
+\begin{equation}\label{eq:arcdiscrepancy}
+     |\sigma'_{i,R}|(I)\le C(|I|+1/R).
+\end{equation}
+
+\point{The cut preserves the limiting signed counts}
+Test against a Lipschitz function on the plane. Splitting paths preserves
+the total signed endpoint sum by telescoping. Deleting the pieces having
+an original endpoint inside the disk costs $o(1)$ for a bounded test.
+For the pieces outside the circle, the change is bounded by the
+Lipschitz constant times their total scaled length divided by $R$.
+Every scaled rhombus contributing to this length lies in the annulus
+$\rho_R-2/R\le |x|\le1+o(1)$. This annulus has area $o(1)$, so only
+$o(R^2)$ rhombi contribute. Each contributes at most $2/R$ to the
+length, giving error $o(1)$ after division by $R$. This estimate allows
+an arbitrary number of exits and returns by a strip.
+
+Projection from $\rho_R x(t)$ to $x(t)$ costs $o(1)$ more by
+\eqref{eq:arcdiscrepancy}. It follows that
+\[
+          \sigma'_{i,R}\ \longrightarrow\ F_i(t)\,\dd t .
+\]
+For instance every Lipschitz function of angle on the circle can be
+extended as a Lipschitz function on the plane by making it constant
+on rays near the unit circle and cutting it off near the origin.
+Lipschitz tests are uniformly dense in the continuous tests. The
+bound \eqref{eq:arcdiscrepancy} implies convergence of signed masses
+also on intervals whose ends converge to two distinct limiting ends.
+To see this, approximate a fixed interval indicator by a continuous
+function outside small end neighborhoods. Both the approximation error
+and the error from moving the ends are bounded by the total variations
+on those neighborhoods. Let the neighborhood lengths tend to zero.
+
+\point{Exact finite cancellation and the forced triple}
+For any retained arc of family $i$ with endpoint angles $t_1,t_2$,
+\[
+                  \sigma'_{i,R}\big((t_1,t_2)\big)=0 .
+\]
+In fact, every other retained arc of that family has both endpoints
+in this open interval or neither, since the arcs are disjoint.
+The two weights from each such arc cancel exactly. The displayed arc's
+own endpoints are excluded by the open interval.
+
+Fix $d=\pi/24$. The limiting signed mass on
+$(\omega_i-d,\omega_i+d)$ is $4(1-\cos d)/\sqrt3>0$.
+For every sufficiently large stage there is therefore a start on this
+interval in each family. Every such start has its end within $2d$ of
+$\omega_i+\pi$ for all sufficiently large stages. Otherwise extract a
+sequence of offending arcs with convergent endpoints. The limits have
+to be distinct. If they coincided, the chords would approach a line
+within $d$ of $u_i$ because the tangent at $x(t)$ is $\ve(t)$.
+But each chord is a sum of forward steps or parts of steps within
+$\pi/6+\pi/12=\pi/4$ of $Ju_i$, and stays in that cone. This is
+incompatible with the tangent bound.
+
+For distinct limits the exact finite cancellation passes to the limit
+on the moving interval. Lemma~\ref{lem:primitive} then gives
+$G(x(t_1)\cdot u_i)=G(x(t_2)\cdot u_i)$ at the limiting ends.
+Strict increase gives the reflection relation
+$t_2=2\omega_i+\pi-t_1$ modulo $2\pi$. The end must consequently
+be within $d$ of $\omega_i+\pi$, contradicting the alleged failure
+of the $2d$ bound.
+
+Choose one of these actual arcs in each family at the same stage.
+The six target angles are spaced by $\pi/3$, and the deviations are
+at most $2d=\pi/12$. Every two pairs alternate. Planar separation
+forces the three parent strips to cross pairwise, an impossibility by
+Lemma~\ref{lem:cross}. This completes the alternative argument for
+Theorem~\ref{thm:main}.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[scale=.84,font=\small,>=Stealth,line cap=round]
+\begin{scope}[shift={(-3.15,0)}]
+ \draw[ink!50] (0,0) circle (1.38);
+ \foreach \a in {-38,-9,23,52}{
+  \draw[accent,thick,->] ({\a-90}:1.38)--({90-\a}:1.38);
+  \fill[accent] ({\a-90}:1.38) circle (1.5pt);
+ }
+ \node[ink] at (-64:1.7){$t$};
+ \node[ink] at (65:1.76){$\pi-t$};
+ \node[ink] at (0,-2.06){One family, $\omega_i=0$};
+\end{scope}
+\begin{scope}[shift={(3.15,0)}]
+ \draw[ink!40] (0,0) circle (1.38);
+ \foreach \a/\c in {-90/accent,30/fire,150/ink}{
+   \draw[\c!50,line width=2.8pt] ({\a-15}:1.38)
+       arc[start angle={\a-15},end angle={\a+15},radius=1.38];
+   \draw[\c!50,line width=2.8pt] ({\a+165}:1.38)
+       arc[start angle={\a+165},end angle={\a+195},radius=1.38];
+ }
+ \foreach \a/\b/\c in {-84/84/accent,33/207/fire,146/-26/ink}{
+  \draw[\c,thick,->] (\a:1.38)--(\b:1.38);
+  \fill[\c] (\a:1.38) circle (1.7pt);
+ }
+ \node[ink] at (0,-2.06){Three alternating pairs};
+\end{scope}
+\end{tikzpicture}
+\caption{Chords indicate endpoint order. Reflection forces alternation
+between families, even with small errors in the endpoint positions.}
+\end{figure}
+
+\clearpage
+\section*{How to check the arguments}
+\pdfbookmark[1]{How to check the arguments and sources}{verify}
+\noindent
+For the structural claim, the main implications can be checked in
+the following order. All references in this list are internal.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+ \item Appendix~\ref{sec:rigidity} gives the mixed rank and the
+ terminal hull. Sections~\ref{sec:prep}--\ref{sec:directions} give
+ the face budget, the area excess and the strip crossing rule.
+ \item In Section~\ref{sec:boundary}, compare the two one-sided
+ signed cuts in Lemma~\ref{lem:sat}. In Section~\ref{sec:full},
+ check the position-dependent phase calculation, the two equations
+ \eqref{eq:system} and the primitive in Lemma~\ref{lem:primitive}.
+ Then use either Lemma~\ref{lem:pairing} or the finite-circle
+ proof in Appendix~\ref{sec:finiteslice}.
+ \item Section~\ref{sec:linear} bounds the other exceptional cells.
+ For disjoint boundaries in Section~\ref{sec:layer}, check the
+ strip count \eqref{eq:longm}, the thickness and population in
+ Lemma~\ref{lem:layer-structure}, and the surplus and replacement
+ in Lemmas~\ref{lem:spare} and~\ref{lem:repack}.
+ \item The density argument can be read separately starting from
+ the unit-sided hull and \eqref{eq:integer}. The numerical example
+ on page~\pageref{ex:parameters} uses only fixed choices.
+\end{enumerate}
+
+\point{Reproducible checks}
+The accompanying Python file \texttt{audit\_checks.py} requires only
+the standard library. It uses rational arithmetic for the two numerical
+margins and angular equations, and a finite-field rank check for the
+small sun. It also enumerates finite two-forest membership patterns
+and reconstructs contacts, faces and strip intersections from finite
+test coordinates. The coordinate tests use floating point. No
+theorem here relies on those experiments. In particular they cannot
+verify the weak limits or the eventual size quantifiers.
+
+\begin{thebibliography}{9}
+\bibitem{erdos} P.~Erd\H os,
+\href{https://mathematica-pannonica.ttk.pte.hu/articles/mp05-2/mp05-2-261-269.pdf}{Some problems in number theory, combinatorics and combinatorial geometry},
+\emph{Mathematica Pannonica} \textbf{5} (1994), 261--269, p.~268.
+See also T.~F.~Bloom, \href{https://www.erdosproblems.com/99}{Erd\H os Problem 99}.
+\bibitem{oler} N.~Oler,
+\href{https://doi.org/10.1007/BF02559533}{An inequality in the geometry of numbers},
+\emph{Acta Mathematica} \textbf{105} (1961), 19--48.
+\bibitem{das} A.~Das,
+\href{https://doi.org/10.5281/zenodo.22768362}{Stress, rigidity and rhombic reductions for an Erd\H os minimum-diameter problem (Problem 99)},
+preprint, September 2026.
+\bibitem{project} Cinna Davis and contributors,
+\href{https://github.com/1337isnot1337/erdos-99/tree/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902}{Erd\H os Problem 99 project}, working research archive, snapshot
+\texttt{e5ca7c87d9d4}. See in particular the
+\href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/targets/target-c/80-global-isolate-concentration-fullcore-disk-audit.md}{large-cell and full-core alternatives}
+and the work on contact strips and angular concentration.
+\bibitem{rigidity} C.~Davis and contributors, same archive,
+\href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/targets/target-c/57-zr-zf-rigidity-audit.md}{mixed rigidity of the contact core}
+and the \href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/reports/target_c_zero_transfer_additive_cii_exclusion_2026-09-11.md}{additive resistance argument}.
+These are research notes of varying review status. The appendix uses
+an explicit two-forest expansion and an elementary kernel argument.
+\bibitem{sun} Cinna Davis and contributors, same archive,
+\href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/theory/01-local-structure.md\#L1147-L1304}{Proposition 10.10, the five-sector boundary-pinned countermodel}.
+The construction and the limiting choice $\epsilon=s^{-3}$ are theirs.
+\bibitem{targeta} Cinna Davis and contributors, same archive,
+\href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/targets/target-a/README.md}{Target A, source capacity and the bridge-forest route}.
+See also the \href{https://itsdavis.com/projects/all/erdos-99/}{project overview}.
+\end{thebibliography}
+\end{document}

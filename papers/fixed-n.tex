@@ -1,0 +1,528 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.05in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,fancyhdr}
+\usepackage[svgnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{ink}{HTML}{133858}
+\definecolor{accent}{HTML}{08756C}
+\definecolor{fire}{HTML}{A44522}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=accent,citecolor=accent,bookmarksnumbered]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={What obstructs a contraction at a fixed size?},
+ pdfsubject={Erdos Problem 99. A displacement test and its limits},
+ pdfauthor={Anonymous}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink} E R D\H O S \ \ 9 9\quad\textbar\quad Discrete geometry}
+\fancyhead[R]{\small\color{ink} Fixed-size supplement}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\color{ink} A displacement test for a convex polygon of unit sides}
+\setlength{\parskip}{0.25em}
+\setlength{\parindent}{1em}
+\setlength{\emergencystretch}{2em}
+\setlist[itemize]{nosep,topsep=3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb S^1}
+\newcommand{\B}{\mathbb B}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\disk}{\overline{\mathbb D}}
+\newcommand{\wh}{\widehat}
+\newcommand{\ve}{\mathbf e}
+\newcommand{\sref}[1]{Section~\ref{#1}}
+\newcommand{\signcut}[1]{s_{#1}}
+\newcommand{\point}[1]{\par\smallskip\noindent\textbf{\color{ink}#1.}\enspace}
+\fancypagestyle{opening}{%
+ \fancyhf{}%
+ \renewcommand{\headrulewidth}{0pt}%
+ \fancyfoot[L]{\small\color{ink}AI assistance from OpenAI Codex (GPT-6.3 Astra)}%
+ \fancyfoot[R]{\small\color{ink}Unreviewed draft\quad\textbar\quad\thepage}%
+}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\small\color{accent}\textbf{ERD\H OS PROBLEM 99}\quad\textbar\quad FIXED-SIZE SUPPLEMENT \hfill DECEMBER 2026}
+\par\vspace{6pt}
+\noindent{\LARGE\bfseries\color{ink} What obstructs a contraction at a fixed size?\par}
+\smallskip
+\noindent{\large A directed path of nearly unit distances from every hull vertex\par}
+\noindent{\small\color{ink}\textbf{Anonymous}\hfill
+ \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\smallskip
+
+\noindent
+\textbf{Result and limitation.}
+At a putative exceptional minimum, reflecting one vertex and moving
+the interior by varying amounts along the same direction gives a
+strict improvement unless a path of small \emph{total} slack reaches
+a distant hull vertex. This implies linearly many interior distances
+in an interval of width $O(R^{-2})$ above one. A regular-polygon
+example shows how these paths can coexist with strict interior
+separation. It also prevents replacement by a thin outer ring if the
+interior is kept fixed. The example falls short of global optimality.
+The remaining gap is a way to rule out or rearrange this kind of
+near-contact network using global optimality.
+
+\section{A sufficient condition for strict improvement}
+Consider a sequence of unit-separated finite planar sets with convex
+hull $P$, diameter $D=2R\to\infty$, and the following properties.
+\begin{itemize}[leftmargin=*]
+\item All $q$ sides of $P$ have length one. Those sides are the only
+unit pairs. All other sites are in its open interior. Write $X$ for
+these interior sites.
+\item After centering, $P/R$ tends in Hausdorff distance to the closed
+unit disk. Thus $q=(2\pi+o(1))R$ and the supporting normals at each
+vertex approach its radial direction uniformly.
+\end{itemize}
+These hypotheses hold for the representatives in Theorem~7.1 of
+the main paper. The normal assertion follows because the support
+distances and radii are all $R+o(R)$, and the perimeter assertion
+follows by integrating widths. Each $x\in X$ has depth at least
+$a=\sqrt3/2$ below every supporting line. Indeed at a closest
+boundary point use the distance at least one to a vertex, or the
+Pythagorean theorem with a side endpoint at most $1/2$ from the
+perpendicular foot. Thus the disk of radius $a$ about $x$ lies in $P$.
+
+Fix a hull vertex $p$ and its two neighbors $A,B$. Reflect $p$ in
+the line $AB$, so
+\[
+ p'=A+B-p=p+s v,\qquad |v|=1,\qquad s=2\sin(\tau_p/2),
+\]
+where $\tau_p$ is the exterior turning angle. The vector $v$ points
+along the inward angle bisector. Uniformly in $p$, $s=o(1)$ and
+$v=-p/|p|+o(1)$. In particular
+$\sum_p s_p\le\sum_p\tau_p=2\pi$.
+
+\point{A directed graph depending on $p$}
+Allow a step from $p$ to an interior site, from one interior site
+to another, or from an interior site to any hull vertex other than
+$p$. For a proposed step $x\to y$ put
+\[
+ b=(y-x)\cdot v,\qquad h=|(y-x)\cdot Jv|,
+\]
+where $J$ is a quarter turn. Include the step only for $b>0$ and
+$h\le1$, and give it cost
+\begin{equation}\label{eq:cost}
+ c(x,y)=b-\sqrt{1-h^2}
+       =\frac{|x-y|^2-1}{b+\sqrt{1-h^2}}>0.
+\end{equation}
+This is exactly the relative forward travel from $x$ to first
+unit separation from $y$. In particular $c(x,y)\ge |x-y|-1$.
+All paths are simple because projection on $v$ strictly increases.
+
+\begin{theorem}\label{thm:path}
+For all sufficiently large members of the sequence, if every directed
+path from $p$ to another hull vertex has cost greater than $s$, there
+is a unit-separated set of the same size with strictly smaller diameter.
+This includes the case of no such path.
+\end{theorem}
+\begin{proof}
+Let $d_x$ be the shortest directed cost from $p$ to $x$, using infinity
+when unreachable. Choose $0<\eta<1$ such that
+$(1-\eta)d_y>s$ for every other hull vertex $y$. This is possible
+because there are finitely many of them. Move each site $x$ by $t_xv$
+with
+\[
+     t_x=\max(0,s-(1-\eta)d_x),
+\]
+using zero at unreachable sites. Thus $p$ goes to $p'$ and the other
+hull sites stay fixed.
+
+For an included step $x\to y$ the shortest-path inequality gives
+$t_x-t_y\le(1-\eta)c(x,y)<c(x,y)$. The final longitudinal separation
+is strictly greater than $\sqrt{1-h^2}$, so the distance is greater
+than one. All omitted pairs involving the interior are safe as well.
+A transverse separation greater than one suffices. Otherwise, among
+interior pairs orient the one with smaller projection first, ignoring
+ties since a tie here would violate initial strict separation. If a
+moving point faces a fixed hull vertex behind it, the move increases
+the longitudinal gap. Likewise $p$ moves at least as far forward as
+every interior point, so a point behind $p$ cannot cause a conflict.
+
+The two distances from $p'$ to $A,B$ are one. All other hull vertices
+had distance at least $2-o(1)$ from $p$. To see this for a bounded
+chord, the shorter angular interval is $O(1/R)$, its boundary arc
+has bounded length, and its unit sides all have directions within
+$o(1)$ of each other by the normal estimate. There are at least
+two sides for a nonneighbor. The arc bound follows from
+$\dd\theta/\dd l=(1+o(1))/R$ along the boundary, with $l$ arclength.
+The movement $s=o(1)$ preserves strict separation to nonneighbors.
+
+All interior sites stay strictly inside $P$ by the depth bound.
+The point $p'$ is also strictly inside $P$. Indeed a support line
+at distance at most two from $p$ has outward unit normal
+$p/|p|+o(1)$, so the move goes strictly inward from every such line.
+All other support inequalities remain strict by the size of the move.
+Consequently the new diameter is at most $D$ and only the unchanged
+hull vertices can be endpoints of a pair at distance $D$.
+
+\point{Making the improvement strict}
+If the diameter is still $D$, consider the linearized inequalities
+for increasing every unit distance and decreasing every distance $D$.
+A failure of strict feasibility would give nonnegative multipliers,
+not all zero, balancing the contact forces against the diameter forces
+at every site. This is the finite alternative for a matrix $M$,
+either $Mu>0$ or $M^\tr\lambda=0$ for nonzero $\lambda\ge0$, by
+separating the image subspace from the positive orthant.
+Here the rows are the derivatives of squared distances with positive
+sign on contacts and negative sign on diameter pairs.
+
+The two noncollinear contact vectors at $p'$ must have zero weights,
+since there is no diameter there. The remaining positive contact edges
+would be a subgraph of a path. If nonempty, it has a leaf. Its one
+contact vector is asymptotically tangent to the circle, whereas all
+incident diameter vectors, directed from the partner to that leaf,
+are asymptotically radial and point outward. A positive sum of the
+latter lies in the same narrow outward cone and cannot equal the
+nonzero weighted tangent. An empty sum also cannot do so.
+With no positive contacts there can be no positive diameter weights,
+by the same radial projection. This contradiction gives a strictly
+improving velocity. A sufficiently small positive multiple of it works
+for the actual distances by differentiability and finiteness.
+\end{proof}
+
+\begin{corollary}\label{cor:many}
+At a global minimum as above, for each hull vertex $p$ there is a
+directed path $p=x_0,x_1,\ldots,x_m=y$ ending at another hull vertex,
+such that
+\[
+  |p-y|\ge (1-o(1))R,\qquad m\ge(1-o(1))R,\qquad
+  \sum_{j=0}^{m-1} (|x_{j+1}-x_j|-1)\le s_p .
+\]
+For each fixed $\lambda>1$, at least
+$(1-1/\lambda-o(1))R$ distinct pairs of \emph{interior} sites have
+distances in $(1,1+\lambda/R^2]$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:path} gives a path of cost at most $s_p$.
+Each step has length at most $1+s_p$. For the last step and an outward
+unit normal $u$ at $y$, depth gives
+$(y-x_{m-1})\cdot u\ge a$. Hence the last step makes angle at most
+$\pi/6+o(1)$ with $u$. Its projection onto $v$ is positive, so $u$
+makes angle at least $\pi/3-o(1)$ with $-v$. The endpoint radii
+are $R+o(R)$ and their directions agree with $-v,u$ up to $o(1)$.
+This proves the chord bound and then the bound on $m$.
+The sum estimate follows from \eqref{eq:cost}.
+
+Choose a vertex with $s_p\le 2\pi/q=(1+o(1))/R$.
+At most $(1+o(1))R/\lambda$ steps on its path can have slack
+greater than $\lambda/R^2$. Discard the first and last steps.
+All remaining edges are distinct interior pairs.
+\end{proof}
+
+The estimate is on the sum along each path separately. Different
+paths may share edges. For at least half the hull vertices
+$s_p\le4\pi/q$, so those paths have average slack $O(R^{-2})$.
+Strict separation alone gives no incompatible lower bound.
+
+\section{An obstruction to replacing the boundary in a thin annulus}
+Here is a family testing the proposed use of the $1/R$ diameter
+scale. It has an odd regular unit-sided hull, all $q$ diameter bars,
+strict separation for every interior pair and every interior-to-hull
+pair, and the correct leading population density. The interior is
+held fixed in the following test. Global optimality is explicitly
+absent, as checked in Section~\ref{sec:example}.
+
+Take $q$ odd tending to infinity. For the regular unit-sided polygon
+write
+\[
+ \gamma=\pi/q,\quad r=(2\sin\gamma)^{-1},\quad D=2R,\quad
+ R=r\cos(\gamma/2)=r-\frac{1}{32r}+O(r^{-3}).
+\]
+The $q$ vertices are $p_j=r\ve(2j\gamma)$ where
+$\ve(t)=(\cos t,\sin t)$. Pair the vertices consecutively, leaving
+$p_{q-1}$ unpaired. Set $\epsilon=r^{-4}$ and $l=1+\epsilon$.
+For each pair put a site on its mid-angle ray at radius
+\[
+  \rho=r\cos\gamma-\sqrt{l^2-1/4}
+       =r-a-\frac{1}{8r}+O(r^{-3}).
+\]
+It has distance $l$ from both vertices of that pair.
+For the single vertex use its own ray and radius $r-l$.
+Call these $(q+1)/2$ sites the blockers. The distance between
+successive paired blockers is $2+o(1)$, and the tangential spacing
+at the single one is $3/2+o(1)$. Every distance involving a blocker
+and a hull vertex is at least $l$. Each original vertex would meet
+its blocker at distance strictly below one after its reflection,
+because $s_p=1/r$ and the initial inward projection from that vertex
+to its blocker is at least $a+o(1)$.
+
+\begin{proposition}\label{prop:thin}
+For any fixed $C>0$ and all sufficiently large odd $q$, the $q$
+hull vertices cannot be replaced by $q$ unit-separated sites in an
+annulus of width at most $C/r$ and outer radius at most $R$, even
+with an arbitrary choice of center, while retaining the blockers
+and keeping diameter at most $2R$.
+\end{proposition}
+\begin{proof}
+Let the proposed center be $c$ and the outer radius $S\le R$.
+For large $q$, $S>C/r$ since otherwise the diameter of the annulus
+would be below one. Project the new sites radially onto the circle
+of radius $S$ about $c$, keeping their angular order. Every successive
+angular gap $\theta$ has
+\[
+       S\theta\ge d_r:=\sqrt{1-C^2/r^2},
+\]
+by the squared distance formula and $2(1-\cos\theta)\le\theta^2$.
+Thus $S=r+O_C(1/r)$ and
+\begin{equation}\label{eq:budget2}
+  \sum_{\rm gaps}(S\theta-d_r)=2\pi S-q d_r=O_C(1/r).
+\end{equation}
+Here $q=2\pi r+O(1/r)$. In particular the maximum angular gap
+is $O(1/r)$. Every retained blocker has radius at most $R+O_C(1/r)$
+about $c$, by projecting its distance to a new site in the nearly
+opposite direction. That site contributes at least
+$(S-C/r)\cos(O(1/r))=R-O_C(1/r)$ to the projection and the distance
+is at most $2R$.
+
+At least $q/4-O(1)$ paired blockers $b$ have $b\cdot c\le0$,
+so that $\rho\le |b-c|\le R+O_C(1/r)$. Each excludes an arc of
+length at least $1+\kappa/r$ on the projection circle, for some fixed
+$\kappa>0$. To see this take a candidate new radius
+$t\in[S-C/r,S]$ and a blocker radius $u$ in the last interval
+$[\rho,R+O_C(1/r)]$. At an angular difference at most
+$\psi=\gamma+1/(50r^2)$, the squared distance is bounded by
+\[
+                  t^2+u^2-2tu\cos\psi .
+\]
+This is convex in $u$. At the upper endpoint it is $1/4+o(1)$.
+At $u=\rho$ it increases with $t$ in the indicated range, since
+$t>\rho$. Evaluating at $t=R$ gives
+\begin{align*}
+ R^2+\rho^2-2R\rho\cos\psi
+  &=l^2-(r-R)(r+R-2\rho\cos\gamma)
+           +2R\rho(\cos\gamma-\cos\psi)\\
+  &=1-\left(\frac a{16}-\frac1{50}\right)\frac1r+O_C(r^{-2})<1 .
+\end{align*}
+This proves the exclusion. Its length is
+$2S\psi=1+1/(25r)+O_C(r^{-2})$, so $\kappa=1/50$ suffices.
+
+The excluded arcs lie in distinct gaps. Indeed the chosen blockers
+have mutual distances at least $2-o(1)$ and radial spread at most
+$a+o(1)$ about $c$. The squared distance formula gives projected
+angular separations in arclength at least
+$\sqrt{4-a^2}-o(1)>3/2$, while every gap has length $1+O_C(1/r)$
+by \eqref{eq:budget2}. The excluded arcs alone now require total
+excess at least $(q/4-O(1))\kappa/r$, bounded away from zero. This
+contradicts \eqref{eq:budget2}.
+\end{proof}
+
+The argument allows arbitrary radial oscillations within the stated
+annulus. It would also survive uniform $o(1/r)$ changes of the
+blocker positions, since the strict deficit in squared distance is of
+order $1/r$. A clearance that is merely positive is therefore too weak
+to justify this ring construction.
+
+\point{If the replacement ring is centered}
+We can also drop the thinness assumption for a centered ring whose
+sites all lie outside the convex hull of the retained blockers and
+at radius at most $R$. The paired blockers by themselves enclose a
+disk of radius $\rho\cos(3\gamma)$, since the largest angular gap
+between them is $6\gamma$. Thus each new site has radius
+$t\in[\rho-O(1/r),R]$. The excluded angular half-width
+$\psi=\gamma+1/(50r^2)$ about each paired blocker still applies.
+Indeed the squared distance at that angle is convex in $t$, and at
+the new lower endpoint it is $1/4+o(1)$.
+
+In a gap of size $4\gamma$ between two paired blockers, take local
+tangential and outward coordinates with origin the midpoint of their
+chord. The blockers have coordinates $(\pm b,0)$, where
+$b=\rho\sin(2\gamma)=1-a/r+O(r^{-2})$. A new site $(x,y)$ satisfies
+\[
+ |x|\le X:=R\sin(2\gamma-\psi)
+       =\tfrac12-\tfrac1{50r}+O(r^{-2}),\qquad
+ -O(1/r)\le y\le Y:=R-\rho\cos(2\gamma)=a+O(1/r).
+\]
+Separation from the two blockers requires
+$|x|\le b-\sqrt{1-y^2}$, so $|y|\ge y_0:=\sqrt{1-b^2}$.
+Since $y_0\sim\sqrt{2a/r}$, only $y\ge y_0$ is possible.
+The right-hand side of the bound on $|x|$ is convex in $y$ and
+reaches $X$ at $y_*=\sqrt{1-(b-X)^2}=a+O(1/r)$.
+Consequently the feasible region lies in the convex hull of
+$(0,y_0)$, $(\pm X,y_*)$ and $(\pm X,\max(Y,y_*))$.
+Every two of these points have distance strictly below one.
+For the upper four use $4X^2+O(r^{-2})<1$ for the squared distance.
+From the bottom use $X^2+(a-y_0+O(1/r))^2<1$.
+Thus each ordinary gap admits at most one new site. The one remaining
+gap has bounded diameter, hence admits only $O(1)$ sites. The total is
+at most $q/2+O(1)$, far short of $q$.
+
+
+\section{Strict separation coexisting with all the paths}\label{sec:example}
+We complete the example so that the directed path condition of
+Theorem~\ref{thm:path} holds at \emph{every} vertex. The paths
+can all use a common ring, so their lengths cannot simply be added.
+
+\point{A second ring and one intervening site per blocker}
+Take a concentric regular $(q-17)$-gon of side $l$ at radius
+\[
+ r_1=\frac{l}{2\sin(\pi/(q-17))}
+       =r-\Delta+o(1),\qquad \Delta=\frac{17}{2\pi}.
+\]
+Write each blocker as $b=|b|u$, $|u|=1$.
+The limiting gap $L$ from its radius to the new ring is
+$\Delta-a$ for a paired blocker and $\Delta-1$ for the single one.
+Insert
+\[
+       z=b+xJu-\sqrt{l^2-x^2}\,u
+\]
+using $0<x<0.8$ chosen so that the closest ring vertex to $z$
+is at distance $l$. This gives a two-step connection with both
+lengths $l$.
+
+Here is the existence and separation check, uniform over the blockers.
+For $y=\sqrt{l^2-x^2}$ the distance to the closest ring vertex is
+between $L-y+o(1)$ and $\sqrt{(L-y)^2+1/4}+o(1)$, since the ring
+is locally flat with spacing $l$ and the angular mismatch to the
+nearest vertex is at most half a step. At $x=0$ the upper bound is
+strictly below one, since $\Delta-a-1<a$. At $x=0.8$ the lower bound
+is above one, since $\Delta-1-0.6>1$. Continuity gives the desired
+$x$. At any such root,
+\[
+ \sqrt{1-(L-a)^2}-o(1)\le x\le\sqrt{1-(L-1)^2}+o(1).
+\]
+Using $2.70563<\Delta<2.70564$ these bounds place $x$ in
+$[0.22,0.55]$ for a paired blocker and $[0.54,0.71]$ for the single
+one for large $q$.
+
+All shifts use the same positive tangent. In a common local frame the
+original tangential separations between distinct blockers are at least
+$1.5-o(1)$, and at least $2-o(1)$ between paired ones. This estimate
+is needed only for pairs within bounded distance, where the radial
+directions differ by $O(1/r)$ and the errors tend uniformly to zero.
+For the inserted sites the tangential separation is thus at least
+$1.5-0.71+0.22-o(1)>1$. Relative to an unrelated blocker their
+tangential and radial separations are at least $0.79-o(1)$ and
+$0.70-o(1)$, respectively. The latter follows from
+$a+\sqrt{1-0.55^2}-1>0.70$ for a site above a paired blocker,
+and from $\sqrt{1-0.71^2}>0.70$ for the single one. Since
+$0.79^2+0.70^2>1$, these distances are strict. Distances from the
+inserted sites to the outer vertices are greater than one by their
+radial depths. The ring vertices themselves are strictly separated
+from the blockers and outer vertices by the same radial test.
+
+\point{Cheap directed paths}
+At any $p$ use $v=-p/r$. Go through its blocker and the intervening
+site to a nearest vertex of the second ring. Each of the three steps
+has projection on $v$ bounded below by a fixed positive constant.
+Their directions are within $46^\circ$ of the inward radial
+direction for all sufficiently large $q$, by the displayed bounds.
+For the last step this follows from the half-step tangential mismatch.
+The arrival angle on the ring differs from the angle of $p$ by
+$O(1/r)$.
+
+Follow consecutive ring edges in the direction of increasing angular
+distance from $p$ until reaching the attachment of another paired
+blocker at an angular distance between $5\pi/6$ and $11\pi/12$.
+Such attachments exist on either side for large $q$, since their
+angles differ by $O(1/r)$ from the paired blocker angles. Each forward
+projection on this ring segment is at least a constant times $1/r$.
+Indeed it equals $l\sin(\theta+\pi/(q-17))$, where $\theta$ is the
+current angular distance from $p$. Return along the selected attachment
+in reverse to a hull vertex. Those three outward steps again have
+positive projection bounded below, because the target outward radius
+lies within $\pi/6+o(1)$ of $v$.
+
+Every step has length $l=1+r^{-4}$ and projection $b\ge c_0/r$ for
+a fixed $c_0>0$. Its transverse component is less than one because
+$l^2-b^2<1$. Its cost \eqref{eq:cost} is at most
+$(l^2-1)/b=O(r^{-3})$. There are $O(r)$ steps, so the total
+$O(r^{-2})$ is strictly below the reflection length $1/r$.
+These are actual directed paths of the type required by the theorem.
+
+\point{Population and the missing hypothesis}
+Fill the disk of radius $r_1-l$ with
+$\lfloor\pi(r_1-l)^2/(al^2)\rfloor$ sites of a translated triangular
+lattice of spacing $l$, available by averaging over a fundamental
+cell. All their separations from the surrounding construction are at
+least $l$. Every interior site lies strictly inside the original
+polygon, and the only unit distances are the outer sides. The diameter
+pairs are exactly the $q$ longest diagonals of the odd regular polygon.
+The total population is
+\[
+ \begin{aligned}
+ n &=3q-16+\left\lfloor\frac{\pi(r_1-l)^2}{al^2}\right\rfloor\\
+   &=\frac{\pi R^2}{a}+
+         \left(3-\frac{\Delta+1}{a}\right)q+O(1).
+ \end{aligned}
+\]
+Thus there are $\Theta(n)$ strict interior sites and the leading
+density is optimal. However $3-(\Delta+1)/a<0$.
+In particular $an<\pi R^2$ for large $q$. Averaging the unit
+triangular lattice in a disk of area $an$ already beats this example
+at its own size. It is \emph{not} a counterexample to Erd\H os 99.
+
+\point{The outer framework is also infinitesimally rigid}
+For completeness let $m=(q-1)/2$. In the local radial and positive
+tangent frame write the velocity at vertex $j$ as $(A_j,B_j)$.
+The bar from $j$ to $j+d$ for $d=1,m$ requires
+\[
+  \sin(d\gamma)(A_{j+d}+A_j)
+    +\cos(d\gamma)(B_{j+d}-B_j)=0.
+\]
+The cyclic Fourier mode of index $k$ therefore satisfies
+\[
+ \sin(d\gamma)\cos(kd\gamma)A
+   +\mathrm i\cos(d\gamma)\sin(kd\gamma)B=0 .
+\]
+Mode zero gives just the rotation. In every other conjugate pair
+one index $k$ is odd. Since $m$ is coprime to $q$, a nonzero solution
+there requires
+\[
+ \tan\gamma\cot(k\gamma)=
+    \cot(\gamma/2)\tan(k\gamma/2),
+\]
+using $m\gamma=\pi/2-\gamma/2$. The double-angle formula gives
+$\tan^2(k\gamma/2)=\tan^2(\gamma/2)$, hence $k=1$.
+The conjugate modes $1,q-1$ supply just the translations.
+Positive equilibrium weights are one on each side and $D^{-2}$
+on each diameter, by the radial symmetry and the squared chord lengths.
+
+\section{What remains unresolved}
+The theorem gives a strict improvement if the minimum directed path
+cost at even one vertex exceeds its reflection length. The example passes all those tests
+and blocks a thin-ring replacement with the interior held fixed.
+It has a deficit of order $q$ against the required global population.
+Neither the paths nor the annulus test establishes that such a
+deficit is unavoidable for an arbitrary interior. The argument also
+does not exclude a coupled rearrangement of the interior and boundary.
+The quantity $a(q/2-1)$ from the vertex sectors in the main paper is a
+lower bound on the area assigned to the deleted vertices. It gives no
+placement of $q$ replacement sites at the required distances from the
+retained interior. The unresolved step is to use \emph{global} minimality to overcome
+or preclude these small slacks. There is no fixed-size solution here.
+
+\point{Relation to prior work}
+The \href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/reports/target_c_fan_flip_isolate_escape_2026-10-02.md}{fan-flip and isolate-translation report}
+in the Erd\H os 99 project studies a reflected fan leaf, isolated
+blockers behind paired vertices, and translation of whole components.
+The test above instead allows a different displacement at each site
+and charges the cumulative travel to first contact. The distinction
+between leading density and exact optimality is also important in
+the project's
+\href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/reports/target_c_near_density_shell_global_competitor_2026-09-12.md}{regular-shell comparison}.
+The general interior-capacity problem is discussed under
+\href{https://github.com/1337isnot1337/erdos-99/blob/e5ca7c87d9d48bb0ccc9a7ff820f5ce2fefc6902/docs/targets/target-a/README.md}{Target A}.
+
+\end{document}

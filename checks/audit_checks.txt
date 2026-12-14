@@ -1,0 +1,29 @@
+Exact Jensen lower bound 0.4322408728, allowance upper bound 0.4208936072
+Exact density constant between 0.01713658076397 and 0.01713658076398
+Fixed design gain per q >= 0.0086798861 in the limit, usable c = 0.00867
+Exact vector and sign equations verified on all six open sectors
+Two-forest order and equality implications verified on 7420 cyclic words
+Exact 11-site sun rank certificate = 19, 12-site comparison diameter = 3
+grid 2 by 2          n=   9  rhombi=   4  outer=  8  strips=  4  K3=0  angular excess=0.06981317
+grid 7 by 7          n=  64  rhombi=  49  outer= 28  strips= 14  K3=0  angular excess=0.85521133
+grid 18 by 18        n= 361  rhombi= 324  outer= 72  strips= 36  K3=0  angular excess=5.65486678
+sun 2 eps=1/s^3      n=  31  rhombi=  20  outer= 20  strips= 10  K3=0  angular excess=4.00000000
+chain 2 eps=1/s^3    n=  15  rhombi=   8  outer= 12  strips=  6  K3=0  angular excess=1.00000000
+sun 3 eps=1/s^3      n=  61  rhombi=  45  outer= 30  strips= 15  K3=0  angular excess=2.66666667
+chain 3 eps=1/s^3    n=  28  rhombi=  18  outer= 18  strips=  9  K3=0  angular excess=0.66666667
+sun 5 eps=1/s^3      n= 151  rhombi= 125  outer= 50  strips= 25  K3=0  angular excess=1.60000000
+chain 5 eps=1/s^3    n=  66  rhombi=  50  outer= 30  strips= 15  K3=0  angular excess=0.40000000
+sun 8 eps=1/s^3      n= 361  rhombi= 320  outer= 80  strips= 40  K3=0  angular excess=1.00000000
+chain 8 eps=1/s^3    n= 153  rhombi= 128  outer= 48  strips= 24  K3=0  angular excess=0.25000000
+sun 12 eps=1/s^3     n= 781  rhombi= 720  outer=120  strips= 60  K3=0  angular excess=0.66666667
+chain 12 eps=1/s^3   n= 325  rhombi= 288  outer= 72  strips= 36  K3=0  angular excess=0.16666667
+Round grid  r= 4.7    n=  85  rhombi=  64  h= 2  mixed count deficit= 18
+Round sun   r= 4.7    n=  83  rhombi=  60  h= 2  mixed count deficit= 20
+Round chain r= 4.7    n=  85  rhombi=  64  h= 2  mixed count deficit= 18
+Round grid  r= 7.0    n= 177  rhombi= 144  h= 2  mixed count deficit= 30
+Round sun   r= 7.0    n= 182  rhombi= 144  h= 2  mixed count deficit= 35
+Round chain r= 7.0    n= 177  rhombi= 144  h= 1  mixed count deficit= 31
+Round grid  r=12.0    n= 515  rhombi= 462  h= 2  mixed count deficit= 50
+Round sun   r=12.0    n= 516  rhombi= 453  h= 2  mixed count deficit= 60
+Round chain r=12.0    n= 515  rhombi= 462  h= 1  mixed count deficit= 51
+All checks passed. These checks do not certify the limiting arguments.

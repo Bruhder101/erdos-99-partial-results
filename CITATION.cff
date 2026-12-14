@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: >-
+  Please cite the main note for the reduction and density claims, and the
+  supplement for the fixed-size results. Both are unreviewed research drafts.
+  OpenAI Codex (GPT-6.3 Astra) assisted with the arguments, writing and checks.
+title: "Verification scripts for Unit triangles in planar sets of least diameter"
+type: software
+authors:
+  - name: Anonymous
+license: MIT
+keywords:
+  - discrete geometry
+  - Erdős Problem 99
+  - minimum diameter
+  - point packings
+  - unit distances
+preferred-citation:
+  type: unpublished
+  status: preprint
+  title: "Unit triangles in planar sets of least diameter"
+  authors:
+    - name: Anonymous
+  year: 2026
+  month: 12
+  pages: 40
+  filename: papers/erdos99.pdf
+  license: CC-BY-4.0
+  notes: "Unreviewed research draft. AI assistance from OpenAI Codex (GPT-6.3 Astra)."
+references:
+  - type: unpublished
+    status: preprint
+    title: "What obstructs a contraction at a fixed size?"
+    authors:
+      - name: Anonymous
+    year: 2026
+    month: 12
+    pages: 7
+    filename: papers/fixed-n.pdf
+    license: CC-BY-4.0
+    notes: "Unreviewed supplement. AI assistance from OpenAI Codex (GPT-6.3 Astra)."

@@ -1,0 +1,19 @@
+Licenses for the Erdős Problem 99 partial results
+
+Copyright (c) 2026 Anonymous
+
+The papers, their LaTeX sources and figures, documentation, citation
+metadata and recorded check outputs are licensed under the Creative
+Commons Attribution 4.0 International license (CC BY 4.0).
+The full text is in LICENSES/CC-BY-4.0.txt and at
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+For attribution, credit Anonymous and give the title of the work used.
+Include a link to the license, retain attribution notices and indicate
+changes as required by the license.
+
+The verification scripts in scripts/ are licensed under the MIT License.
+See LICENSES/MIT.txt for the full terms and copyright notice.
+
+The licenses apply to the respective parts of this package. References
+to other publications and repositories do not relicense those works.
